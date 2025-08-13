@@ -1,0 +1,54 @@
+<!-- global.html or head.html -->
+<head>
+  <!-- Tailwind Config (inline script before Alpine) -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'brand-peach': '#FFF6DE',
+            'brand-pink': '#E40F72',
+            'brand-yellow': '#FAB537'
+          },
+          fontFamily: {
+            'Borniarte': ['"Borniarte"'],
+            'Quling': ['"Quling"'],
+            'Typhone': ['"Typhone"'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- fonts -->
+  <style>
+    @font-face {
+      font-family: 'Borniarte';
+      src: url('/fonts/borniarte-Font/Borniarte.woff2') format('woff2'),
+        url('/fonts/borniarte-Font/Borniarte.otf') format('truetype');
+    }
+
+    @font-face {
+      font-family: 'Quling';
+      src: url('/fonts/quling-font/Quling.woff2') format('woff2'),
+        url('/fonts/quling-font/Quling.ttf') format('truetype');
+    }
+
+    @font-face {
+      font-family: 'Typhone';
+      src: url('/fonts/typhone-5037868/Typhone.woff2') format('woff2'),
+        url('/fonts/typhone-5037868/Typhone.otf') format('truetype'),
+                url('/fonts/typhone-5037868/Typhone.ttf') format('truetype'),
+    }
+
+    @font-face {
+      font-family: 'Quentin';
+      src: url('/fonts/quentin_2/Quentin.woff2') format('woff2'),
+        url('/fonts/quentin_2/Quentin.otf') format('truetype');
+    }
+  </style>
+
+  <!-- External Styles and Scripts -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+</head>

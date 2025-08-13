@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Account Settings – Alanati Pindivantalu</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- fonts -->
+  <style>
+    @font-face {
+      font-family: 'Borniarte';
+      src: url('/fonts/borniarte-Font/Borniarte.woff2') format('woff2'),
+        url('/fonts/borniarte-Font/Borniarte.otf') format('truetype');
+    }
+
+    @font-face {
+      font-family: 'Quling';
+      src: url('/fonts/quling-font/Quling.woff2') format('woff2'),
+        url('/fonts/quling-font/Quling.ttf') format('truetype');
+    }
+
+    @font-face {
+      font-family: 'Typhone';
+      src: url('/fonts/typhone-5037868/Typhone.woff2') format('woff2'),
+        url('/fonts/typhone-5037868/Typhone.otf') format('truetype'),
+        url('/fonts/typhone-5037868/Typhone.ttf') format('truetype'),
+    }
+
+    @font-face {
+      font-family: 'Quentin';
+      src: url('/fonts/quentin_2/Quentin.woff2') format('woff2'),
+        url('/fonts/quentin_2/Quentin.otf') format('truetype');
+    }
+  </style>
+
+  <!-- colors and fonts -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'brand-peach': '#FFF6DE',
+            'brand-pink': '#E40F72',
+            'brand-yellow': '#FAB537'
+          },
+          fontFamily: {
+            'Borniarte': ['"Borniarte"'],
+            'Quling': ['"Quling"'],
+            'Typhone': ['"Typhone"'],
+            'Quentin': ['"Quentin"']
+          }
+
+        }
+      }
+    }
+  </script>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <!-- Example (update with your actual font URL) -->
+  <link href="https://fonts.googleapis.com/css2?family=Borniarte&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Quling&display=swap" rel="stylesheet">
+
+  <script src="/include.js" defer></script>
+
+
+</head>
+
+<body class="bg-brand-peach text-[#442f1c]">
+
+  <!-- Header (reuse your header component) -->
+  <div id="header"></div>
+
+  <main class="relative md:flex px-5 py-5 md:px-40 md:py-20 md:gap-10 pb-14 gap-20">
+
+    <!-- Top Left Decoration -->
+    <div class="absolute top-0 left-0 z-10 p-2">
+      <img src="/images/news-decor-top-left.png" class="w-14 md:w-40 lg:w-40" alt="">
+    </div>
+
+    <!-- Bottom Right Decoration -->
+    <div class="absolute bottom-0 right-0 z-10 p-2">
+      <img src="/images/news-decor-bottom-right.png" class="w-14 md:w-40 lg:w-40" alt="">
+    </div>
+
+    <!-- Desktop Sidebar (hidden on mobile) -->
+    <aside class="hidden md:block w-64 h-fit shadow-md font-Borniarte text-[#717171] rounded-lg py-0 space-y-2 border">
+      <div class="px-6 text-gray-600"></div>
+
+      <a href="profile.html" class="flex items-center gap-3 px-6 py-2 hover:text-pink-600">
+        <i class="fas fa-store"></i> My Account
+      </a>
+      <a href="order-history.html" class="flex items-center gap-3 px-6 py-2 hover:text-pink-600">
+        <i class="fas fa-cog"></i> Order History
+      </a>
+      <a href="cart-cart.html" class="flex items-center gap-3 px-6 py-2 hover:text-pink-600">
+        <i class="fas fa-shopping-cart"></i> Shopping Cart
+      </a>
+      <a href="wishlist.html" class="flex items-center gap-3 px-6 py-2 hover:text-pink-600">
+        <i class="fas fa-heart"></i> Wishlist
+      </a>
+
+      <a href="settings.html" class="flex items-center gap-3 px-6 py-2 bg-pink-600 text-white font-Borniarte">
+        <i class="fas fa-box"></i> Setting
+      </a>
+      <a href="#" class="flex items-center gap-3 px-6 py-2 hover:text-pink-600">
+        <i class="fas fa-sign-out-alt"></i> Logout
+      </a>
+    </aside>
+
+    <!-- Mobile Sidebar Slider (visible only on small screens) -->
+    <div class="block md:hidden overflow-x-auto scroll-smooth whitespace-nowrap mb-5 px-4 py-3">
+      <div class="flex gap-3 w-max text-sm font-Borniarte text-[#717171]">
+        <a href="profile.html" class="flex items-center gap-2 px-4 py-2 rounded-md bg-[#FFF2D2] hover:text-pink-600">
+          <i class="fas fa-store"></i> My Account
+        </a>
+        <a href="order-history.html" class="flex items-center gap-2 px-4 py-2 rounded-md bg-[#FFF2D2] hover:text-pink-600">
+          <i class="fas fa-cog"></i> Order History
+        </a>
+
+        <a href="cart-cart.html" class="flex items-center gap-2 px-4 py-2 rounded-md bg-[#FFF2D2] hover:text-pink-600">
+          <i class="fas fa-shopping-cart"></i> Shopping Cart
+        </a>
+        <a href="wishlist.html" class="flex items-center gap-2 px-4 py-2 rounded-md bg-[#FFF2D2] hover:text-pink-600">
+          <i class="fas fa-heart"></i> Wishlist
+        </a>
+        <a href="settings.html" class="flex items-center gap-2 px-4 py-2 rounded-md bg-pink-600 text-white">
+          <i class="fas fa-box"></i> Setting
+        </a>
+        <a href="#" class="flex items-center gap-2 px-4 py-2 rounded-md bg-[#FFF2D2] hover:text-pink-600">
+          <i class="fas fa-sign-out-alt"></i> Logout
+        </a>
+      </div>
+    </div>
+
+    <!-- Right Content -->
+    <section class="flex-1 space-y-10">
+
+      <!-- Account Settings -->
+      <div class="border border-black rounded-md">
+        <h2 class="text-sm font-Quling border-b border-black p-4">ACCOUNT SETTING</h2>
+
+        <div class="p-5 flex flex-col items-center gap-8 md:flex-row md:flex-wrap md:items-start">
+          <!-- Profile -->
+          <div class="relative w-32 h-32">
+            <img src="images/Avatar.png" alt="Avatar" class="w-full h-full rounded-full object-cover border" />
+            <label for="avatarUpload"
+              class="absolute bottom-0 right-0 bg-pink-500 text-white w-8 h-8 px-2 py-1 rounded-full cursor-pointer">
+              <i class="fas fa-pen text-xs"></i>
+            </label>
+            <input type="file" id="avatarUpload" class="hidden" />
+          </div>
+
+          <!-- Form -->
+          <div class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-4 w-full">
+
+            <!-- First Name -->
+            <div>
+              <label class="text-md font-Borniarte">First Name</label>
+              <input type="text" placeholder="Nihith"
+                class="w-full border border-yellow-300 p-2 bg-transparent font-Typhone text-sm" />
+            </div>
+
+            <!-- Last Name -->
+            <div>
+              <label class="text-md font-Borniarte">Last Name</label>
+              <input type="text" placeholder="K"
+                class="w-full border border-yellow-300 p-2 bg-transparent font-Typhone text-sm" />
+            </div>
+
+            <!-- Email -->
+            <div>
+              <label class="text-md font-Borniarte">Email</label>
+              <input type="email" placeholder="nihith@gmail.com"
+                class="w-full border border-yellow-300 p-2 bg-transparent font-Typhone text-sm" />
+            </div>
+
+            <!-- Phone Number -->
+            <div>
+              <label class="text-md font-Borniarte">Phone Number</label>
+              <input type="text" placeholder="+91 7XXXXXXXX5"
+                class="w-full border border-yellow-300 p-2 bg-transparent font-Typhone text-sm" />
+            </div>
+
+            <!-- Country -->
+            <div>
+              <label class="text-md font-Borniarte">Country/Region</label>
+              <select class="w-full border border-yellow-300 p-2 bg-transparent font-Typhone text-sm">
+                <option selected>India</option>
+              </select>
+            </div>
+
+            <!-- State -->
+            <div>
+              <label class="text-md font-Borniarte">State</label>
+              <select class="w-full border border-yellow-300 p-2 bg-transparent font-Typhone text-sm">
+                <option selected>Telangana</option>
+              </select>
+            </div>
+
+            <!-- Zip -->
+            <div>
+              <label class="text-md font-Borniarte">Zip Code</label>
+              <input type="text" placeholder="500032"
+                class="w-full border border-yellow-300 p-2 bg-transparent font-Typhone text-sm" />
+            </div>
+
+            <!-- Address + Button -->
+            <div class="md:col-span-2 flex flex-col gap-4">
+              <div>
+                <label class="text-md font-Borniarte">Address</label>
+                <input type="text" placeholder="Road No. 20, House no. 13/C, Flat No. 307"
+                  class="w-full border border-yellow-300 p-2 bg-transparent font-Typhone text-sm" />
+              </div>
+
+              <button
+                class="bg-pink-600 hover:bg-pink-700 text-white px-6 py-2 font-Quling text-sm rounded w-max self-start">
+                SAVE CHANGES
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- Change Password -->
+      <div class="border border-black rounded-md">
+        <h2 class="text-sm font-Quling border-b border-black p-4">CHANGE PASSWORD</h2>
+
+        <div class="space-y-4 p-5">
+          <!-- Current Password -->
+          <div class="relative">
+            <label class="text-sm font-Borniarte block mb-1">Current Password</label>
+            <input type="password"
+              class="w-full border border-yellow-300 p-3 pr-10 text-sm bg-transparent text-black" />
+            <i class="fas fa-eye absolute right-3 top-[40px] text-gray-700 text-sm cursor-pointer"></i>
+          </div>
+
+          <!-- New Password -->
+          <div class="relative">
+            <label class="text-sm font-Borniarte block mb-1">New Password</label>
+            <input type="password"
+              class="w-full border border-yellow-300 font-Typhone p-3 pr-10 text-sm bg-transparent text-black"
+              placeholder="8+ characters" />
+            <i class="fas fa-eye absolute right-3 top-[40px] text-gray-700 text-sm cursor-pointer"></i>
+          </div>
+
+          <!-- Confirm Password -->
+          <div class="relative">
+            <label class="text-sm font-Borniarte block mb-1">Confirm Password</label>
+            <input type="password"
+              class="w-full border border-yellow-300 p-3 pr-10 text-sm bg-transparent text-black" />
+            <i class="fas fa-eye absolute right-3 top-[40px] text-gray-700 text-sm cursor-pointer"></i>
+          </div>
+        </div>
+
+        <!-- Button -->
+        <div class="p-5">
+          <button class="bg-pink-600 hover:bg-pink-700 text-white px-6 py-2 text-sm rounded">
+            CHANGE PASSWORD
+          </button>
+        </div>
+      </div>
+
+
+
+    </section>
+  </main>
+
+  <!-- Footer (reuse your footer component) -->
+  <div id="footer"></div>
+
+</body>
+
+</html>

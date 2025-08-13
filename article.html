@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blog - Traditional Telugu Foods</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- fonts -->
+  <style>
+    @font-face {
+      font-family: 'Borniarte';
+      src: url('/fonts/borniarte-Font/Borniarte.woff2') format('woff2'),
+        url('/fonts/borniarte-Font/Borniarte.otf') format('truetype');
+    }
+
+    @font-face {
+      font-family: 'Quling';
+      src: url('/fonts/quling-font/Quling.woff2') format('woff2'),
+        url('/fonts/quling-font/Quling.ttf') format('truetype');
+    }
+
+    @font-face {
+      font-family: 'Typhone';
+      src: url('/fonts/typhone-5037868/Typhone.woff2') format('woff2'),
+        url('/fonts/typhone-5037868/Typhone.otf') format('truetype'),
+        url('/fonts/typhone-5037868/Typhone.ttf') format('truetype');
+    }
+
+    @font-face {
+      font-family: 'Quentin';
+      src: url('/fonts/quentin_2/Quentin.woff2') format('woff2'),
+        url('/fonts/quentin_2/Quentin.otf') format('truetype');
+    }
+  </style>
+
+  <!-- colors and fonts -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'brand-peach': '#FFF6DE',
+            'brand-pink': '#E40F72',
+            'brand-yellow': '#FAB537'
+          },
+          fontFamily: {
+            'Borniarte': ['"Borniarte"'],
+            'Quling': ['"Quling"'],
+            'Typhone': ['"Typhone"'],
+            'Quentin': ['"Quentin"']
+          }
+        }
+      }
+    }
+  </script>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Borniarte&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Quling&display=swap" rel="stylesheet">
+  <script src="/include.js" defer></script>
+</head>
+
+<body class="bg-brand-peach font-serif text-[#222]">
+
+  <!-- Header -->
+  <div id="header"></div>
+
+  <!-- Hero -->
+  <section class="text-center py-10 md:py-28 bg-[#FFF6E0] relative overflow-hidden">
+    <img src="/images/about-flower1.png" alt="Left Flower" class="absolute left-0 bottom-0 w-28 md:w-60 md:block pointer-events-none" />
+    <img src="/images/about-flower2.png" alt="Right Flower" class="absolute right-0 bottom-0 w-28 md:w-60 md:block pointer-events-none" />
+
+    <!-- Heading -->
+    <div class="relative inline-block z-10 text-center w-full max-w-4xl px-4 mx-auto">
+      <h1 class="text-2xl sm:text-3xl md:text-5xl font-Quling text-[#e10076]">
+        Traditional Telugu Foods That Help You Lose Weight – Naturally!
+      </h1>
+      <span class="absolute -bottom-4 left-104 text-[#FBCC24] font-Quentin text-2xl sm:text-3xl md:text-4xl font-normal">Alanati</span>
+    </div>
+
+    <!-- Date -->
+    <p class="mt-6 text-black font-medium text-sm">July 1, 2025</p>
+  </section>
+
+  <!-- Decorative Top -->
+  <div><img src="/images/frame5.png" alt="Bottom Border" class="w-full h-5 md:h-auto"></div>
+
+  <!-- Blog Content -->
+  <main class="px-6 md:px-20 py-10 bg-[#FFF6E0] text-gray-800 font-Typhone text-sm leading-relaxed">
+
+    <!-- Main Image -->
+    <div class="flex justify-center mb-6">
+      <img src="/images/snack5.jpg" alt="Telugu Snacks" class="w-full max-w-md" />
+    </div>
+
+    <!-- Introduction -->
+    <p class="text-[16px]">Hyderabad, June 26 — As more people turn toward holistic wellness, the answer to better
+      health and weight loss may not lie in fad diets, but in our own kitchens. Traditional Telugu foods, often
+      overlooked in favor of Western trends, are proving to be surprisingly effective in promoting weight loss—without
+      compromising on taste</p>
+
+    <hr class="my-6 border-black" />
+
+    <p class="text-[16px]">From humble millet-based meals to low-calorie snacks, here’s a look at some power-packed items that are now
+      gaining renewed attention:</p>
+
+    <!-- Food List -->
+    <ul class="list-none mt-6 space-y-6 font-Typhone leading-relaxed text-[16px]">
+      <li>🌿 <span class="font-Borniarte text-[20px] sm:text-[22px]">1. Ragi Sankati (Finger Millet Balls)</span><br>
+        High in fiber and calcium. Ragi keeps you full for longer, helps regulate blood sugar, and aids in digestion.
+        Sankati served with a light pappu or chutney makes a hearty yet lean meal. </li>
+      <li>🥣 <span class="font-Borniarte text-[20px] sm:text-[22px]">2. Sundal / Boiled Legumes</span><br>
+         Boiled chana, green gram, or horse gram (ulava) with minimal seasoning provide protein-rich, low-fat options
+        that are ideal for evening snacks.</li>
+      <li>🌾 <span class="font-Borniarte text-[20px] sm:text-[22px]">3. Jowar and Bajra Rotis</span><br>
+        Replacing regular rice or wheat with sorghum (jowar) or pearl millet (bajra) improves gut health and supports
+        slow digestion, reducing overall calorie intake.</li>
+      <li>🍀 <span class="font-Borniarte text-[20px] sm:text-[22px]">4. Gongura Podi with Brown Rice</span><br>
+        The tangy Gongura leaf powder, rich in iron and antioxidants, paired with brown rice and a teaspoon of ghee,
+        offers a weight-conscious yet traditional meal.</li>
+      <li>🍘 <span class="font-Borniarte text-[20px] sm:text-[22px]">5. Steamed Snacks like Idlis or Kudumulu</span><br>   Prepared using rice flour or millets, steamed dishes like idlis, kozhukattai, and kudumulu are low in oil and
+        high in satiety—ideal for early dinners.</li>
+      <li>🍵 <span class="font-Borniarte text-[20px] sm:text-[22px]">6. Herbal Decoctions (Kashayalu)</span><br>  Ancient recipes using ajwain, ginger, coriander seeds and jeera are known to boost metabolism and act as natural
+        fat burners when consumed regularly.</li>
+    </ul>
+
+    <!-- Food Images -->
+    <div class="flex flex-col md:flex-row justify-center gap-8 sm:gap-12 md:gap-20 mt-10 px-4">
+      <img src="/images/snack5.jpg" alt="Dish 1" class="w-full max-w-sm mx-auto" />
+      <img src="/images/snack5.jpg" alt="Dish 2" class="w-full max-w-sm mx-auto" />
+    </div>
+
+    <!-- Expert Note -->
+    <div class="mt-10">
+      <p class="font-semibold text-[#e10076] text-base mb-5">🔍 Experts Say:</p>
+      <p class="mt-1 text-[16px]">“Telugu cuisine has always emphasized seasonal, gut-friendly ingredients. It’s time we revive our
+        heritage to fight modern health issues,” says Dr. Rekha Mudunuri.</p>
+    </div>
+
+    <!-- Closing Paragraph -->
+    <p class="mt-6 text-[16px]">With urban life demanding healthier options, it seems our grandmother’s recipes are the new age diet
+      plans. All we need to do is rediscover them—one plate at a time.</p>
+
+    <!-- Pagination -->
+    <div class="flex justify-center md:justify-end items-center gap-4 mt-10 text-gray-500 px-4">
+      <a href="#" class="hover:text-[#e10076]">&lt; Prev</a>
+      |
+      <a href="#" class="hover:text-[#e10076]">Next &gt;</a>
+    </div>
+  </main>
+
+  <!-- Decorative Bottom -->
+  <div class="mb-10"><img src="/images/frame6.png" alt="Bottom Border" class="w-full h-auto"></div>
+
+  <!-- Footer -->
+  <div id="footer"></div>
+</body>
+
+</html>

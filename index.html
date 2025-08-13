@@ -1,0 +1,1697 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Home - Alanati Pindivantalu</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- fonts -->
+    <style>
+        @font-face {
+            font-family: 'Borniarte';
+            src: url('/fonts/borniarte-Font/Borniarte.woff2') format('woff2'),
+                url('/fonts/borniarte-Font/Borniarte.otf') format('truetype');
+        }
+
+        @font-face {
+            font-family: 'Quling';
+            src: url('/fonts/quling-font/Quling.woff2') format('woff2'),
+                url('/fonts/quling-font/Quling.ttf') format('truetype');
+        }
+
+        @font-face {
+            font-family: 'Typhone';
+            src: url('/fonts/typhone-5037868/Typhone.woff2') format('woff2'),
+                url('/fonts/typhone-5037868/Typhone.otf') format('truetype'),
+                url('/fonts/typhone-5037868/Typhone.ttf') format('truetype'),
+        }
+
+        @font-face {
+            font-family: 'Quentin';
+            src: url('/fonts/quentin_2/Quentin.woff2') format('woff2'),
+                url('/fonts/quentin_2/Quentin.otf') format('truetype');
+        }
+    </style>
+
+    <!-- colors and fonts -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-peach': '#FFF6DE',
+                        'brand-pink': '#E40F72',
+                        'brand-yellow': '#FAB537'
+                    },
+                    fontFamily: {
+                        'Borniarte': ['"Borniarte"'],
+                        'Quling': ['"Quling"'],
+                        'Typhone': ['"Typhone"'],
+                    }
+
+                }
+            }
+        }
+    </script>
+
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+    <!-- Example (update with your actual font URL) -->
+    <link href="https://fonts.googleapis.com/css2?family=Borniarte&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Quling&display=swap" rel="stylesheet">
+
+    <script src="/include.js" defer></script>
+
+    <!-- flashCarousel logic (replace your current script with this) -->
+    <script>
+        document.addEventListener('alpine:init', () => {
+            Alpine.data('flashCarousel', () => ({
+                gap: 0,
+                prevBtn: null,
+                nextBtn: null,
+                quickViewData: null,
+                showQuickView: false,
+                showAddToCartPopup: false,
+
+                init() {
+                    const btns = this.$el.querySelectorAll('button');
+                    this.prevBtn = btns[0];
+                    this.nextBtn = btns[1];
+
+                    this.$nextTick(() => {
+                        const track = this.$refs.track;
+                        this.gap = parseInt(getComputedStyle(track).gap) || 0;
+                        this.updateArrows();
+                        track.addEventListener('scroll', () => this.updateArrows());
+                    });
+                },
+
+                next() {
+                    const t = this.$refs.track;
+                    const step = t.querySelector('div').offsetWidth + this.gap;
+                    t.scrollBy({ left: step, behavior: 'smooth' });
+                    setTimeout(() => this.updateArrows(), 350);
+                },
+
+                prev() {
+                    const t = this.$refs.track;
+                    const step = t.querySelector('div').offsetWidth + this.gap;
+                    t.scrollBy({ left: -step, behavior: 'smooth' });
+                    setTimeout(() => this.updateArrows(), 350);
+                },
+
+                updateArrows() {
+                    const t = this.$refs.track;
+                    const atStart = t.scrollLeft <= 0;
+                    const atEnd = t.scrollLeft + t.clientWidth >= t.scrollWidth - 1;
+                    this.toggleDisabled(this.prevBtn, atStart);
+                    this.toggleDisabled(this.nextBtn, atEnd);
+                },
+
+                toggleDisabled(btn, disabled) {
+                    btn.style.filter = disabled ? 'blur(0.7px)' : '';
+                    btn.style.pointerEvents = disabled ? 'none' : '';
+                },
+
+                quickView(item) {
+                    this.quickViewData = item;
+                    this.showQuickView = true;
+                },
+
+                addToCart() {
+                    this.showAddToCartPopup = true;
+                    setTimeout(() => this.showAddToCartPopup = false, 3000);
+                },
+            }));
+        });
+    </script>
+
+
+    <!-- timer functionality -->
+    <script>
+        function countdownTimer(daysFromNow) {
+            return {
+                days: '00',
+                hours: '00',
+                minutes: '00',
+                seconds: '00',
+                interval: null,
+                startTimer() {
+                    const targetDate = new Date();
+                    targetDate.setDate(targetDate.getDate() + daysFromNow);
+
+                    this.updateTime(targetDate);
+                    this.interval = setInterval(() => this.updateTime(targetDate), 1000);
+                },
+                updateTime(targetDate) {
+                    const now = new Date();
+                    const distance = targetDate - now;
+
+                    if (distance < 0) {
+                        clearInterval(this.interval);
+                        this.days = this.hours = this.minutes = this.seconds = '00';
+                        return;
+                    }
+
+                    this.days = String(Math.floor(distance / (1000 * 60 * 60 * 24))).padStart(2, '0');
+                    this.hours = String(Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60))).padStart(2, '0');
+                    this.minutes = String(Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60))).padStart(2, '0');
+                    this.seconds = String(Math.floor((distance % (1000 * 60)) / 1000)).padStart(2, '0');
+                }
+            }
+        }
+    </script>
+
+
+    <style>
+        /* Optional: Hide scrollbars visually */
+        ::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+
+    <!-- Featured carousel -->
+    <script>
+        document.addEventListener('alpine:init', () => {
+            Alpine.data('featuredCarousel', () => ({
+                products: [
+                    { name: 'Gavvalu', price: 200, image: '/images/snack1.jpg' },
+                    { name: 'Ariselu', price: 200, image: '/images/snack2.jpg' },
+                    { name: 'Chekkalu', price: 200, image: '/images/snack3.jpg' },
+                    { name: 'Garelu', price: 200, image: '/images/snack4.jpg' },
+                    { name: 'Pappu Chekkalu', price: 200, image: '/images/snack5.jpg' },
+                    { name: 'Boondi Mixture', price: 200, image: '/images/snack6.jpg' },
+                    { name: 'Jantikalu', price: 200, image: '/images/snack7.jpg' },
+                    { name: 'Murukulu', price: 200, image: '/images/snack8.jpg' },
+                    { name: 'Sev Mixture', price: 200, image: '/images/snack9.jpg' },
+                    { name: 'Karam Gavvalu', price: 200, image: '/images/snack10.jpg' }
+                ],
+                gap: 0,
+                init() {
+                    this.$nextTick(() => {
+                        const track = this.$refs.track;
+                        this.gap = parseInt(getComputedStyle(track).gap) || 16;
+
+                        // Delay to ensure scrollWidth is ready
+                        setTimeout(() => {
+                            this.updateArrows();
+                        }, 100);
+
+                        track.addEventListener('scroll', () => {
+                            this.updateArrows();
+                        });
+
+                        window.addEventListener('resize', () => {
+                            this.updateArrows();
+                        });
+                    });
+                },
+                next() {
+                    const t = this.$refs.track;
+                    const cardWidth = t.querySelector('div')?.offsetWidth || 210;
+                    const step = (cardWidth + this.gap) * 2;
+                    t.scrollBy({ left: step, behavior: 'smooth' });
+                    setTimeout(() => this.updateArrows(), 350);
+                },
+                prev() {
+                    const t = this.$refs.track;
+                    const cardWidth = t.querySelector('div')?.offsetWidth || 210;
+                    const step = (cardWidth + this.gap) * 2;
+                    t.scrollBy({ left: -step, behavior: 'smooth' });
+                    setTimeout(() => this.updateArrows(), 350);
+                },
+                updateArrows() {
+                    const t = this.$refs.track;
+                    const atStart = Math.ceil(t.scrollLeft) <= 5;
+                    const atEnd = Math.ceil(t.scrollLeft + t.clientWidth) >= t.scrollWidth - 5;
+
+                    this.setArrowState(this.$refs.prevBtn, atStart);
+                    this.setArrowState(this.$refs.nextBtn, atEnd);
+                },
+                setArrowState(btn, disabled) {
+                    if (!btn) return;
+                    btn.classList.toggle('opacity-60', disabled);
+                    btn.classList.toggle('pointer-events-none', disabled);
+                    btn.classList.toggle('opacity-100', !disabled);
+                }
+            }));
+        });
+    </script>
+
+    <!-- Categories carousel -->
+    <script>
+        function categoriesCarousel() {
+            return {
+                track: null,
+                gap: 32,
+                showLeftBlur: false,
+                showRightBlur: true,
+
+                init() {
+                    this.track = this.$refs.track;
+
+                    // Watch scroll and update blur
+                    this.updateArrowBlur();
+                    this.track.addEventListener('scroll', this.updateArrowBlur.bind(this));
+                    window.addEventListener('resize', this.updateArrowBlur.bind(this));
+
+                    // Wait till DOM paints
+                    setTimeout(this.updateArrowBlur.bind(this), 300);
+                },
+
+                updateArrowBlur() {
+                    const scrollLeft = this.track.scrollLeft;
+                    const maxScrollLeft = this.track.scrollWidth - this.track.clientWidth;
+
+                    this.showLeftBlur = scrollLeft > 10;
+                    this.showRightBlur = scrollLeft < maxScrollLeft - 10;
+                },
+
+                next() {
+                    const step = this.track.querySelector('div').offsetWidth + this.gap;
+                    this.track.scrollBy({ left: step * 4, behavior: 'smooth' });
+                    setTimeout(this.updateArrowBlur.bind(this), 300);
+                },
+
+                prev() {
+                    const step = this.track.querySelector('div').offsetWidth + this.gap;
+                    this.track.scrollBy({ left: -step * 4, behavior: 'smooth' });
+                    setTimeout(this.updateArrowBlur.bind(this), 300);
+                }
+            }
+        }
+    </script>
+
+    <!-- New Arrivals -->
+    <script>
+        document.addEventListener('alpine:init', () => {
+            Alpine.data('newArrivalsCarousel', () => ({
+                gap: 0,
+                prevBtn: null,
+                nextBtn: null,
+                showQuickView: false,
+                showAddToCartPopup: false,
+                quickViewData: {},
+                items: [
+                    { name: 'Gavvallu', image: '/images/snack1.jpg' },
+                    { name: 'Ariselu', image: '/images/snack2.jpg' },
+                    { name: 'Chekkalu', image: '/images/snack3.jpg' },
+                    { name: 'Garelu', image: '/images/snack4.jpg' },
+                    { name: 'Pappu Chekkalu', image: '/images/snack5.jpg' },
+                    { name: 'Kajjikayalu', image: '/images/snack6.jpg' },
+                    { name: 'Boondi Laddu', image: '/images/snack7.jpg' },
+                    { name: 'Kobbari Louz', image: '/images/snack8.jpg' },
+                    { name: 'Minapa Garelu', image: '/images/snack9.jpg' },
+                    { name: 'Murukulu', image: '/images/snack10.jpg' }
+                ],
+
+                init() {
+                    this.prevBtn = this.$refs.prevBtn;
+                    this.nextBtn = this.$refs.nextBtn;
+
+                    this.$nextTick(() => {
+                        const track = this.$refs.track;
+                        this.gap = parseInt(getComputedStyle(track).gap) || 0;
+                        this.updateArrows();
+                        track.addEventListener('scroll', () => this.updateArrows());
+                    });
+                },
+
+                next() {
+                    const t = this.$refs.track;
+                    const step = t.querySelector('div').offsetWidth + this.gap;
+                    t.scrollBy({ left: step, behavior: 'smooth' });
+                    setTimeout(() => this.updateArrows(), 350);
+                },
+
+                prev() {
+                    const t = this.$refs.track;
+                    const step = t.querySelector('div').offsetWidth + this.gap;
+                    t.scrollBy({ left: -step, behavior: 'smooth' });
+                    setTimeout(() => this.updateArrows(), 350);
+                },
+
+                updateArrows() {
+                    const t = this.$refs.track;
+                    const atStart = t.scrollLeft <= 0;
+                    const atEnd = t.scrollLeft + t.clientWidth >= t.scrollWidth - 1;
+                    this.toggleDisabled(this.prevBtn, atStart);
+                    this.toggleDisabled(this.nextBtn, atEnd);
+                },
+
+                toggleDisabled(btn, disabled) {
+                    if (btn) {
+                        btn.style.filter = disabled ? 'blur(1px)' : '';
+                        btn.style.pointerEvents = disabled ? 'none' : '';
+                    }
+                },
+
+                quickView(item) {
+                    this.quickViewData = item;
+                    this.showQuickView = true;
+                }
+            }));
+        });
+    </script>
+
+    <!-- Best Sellers -->
+    <!-- Alpine.js Script -->
+    <script>
+        document.addEventListener('alpine:init', () => {
+            Alpine.data('quickViewHandler', () => ({
+                showQuickView: false,
+                showAddToCartPopup: false,
+                quickViewData: {
+                    name: '',
+                    image: ''
+                },
+                openQuickView(data) {
+                    this.quickViewData = data;
+                    this.showQuickView = true;
+                }
+            }));
+
+            Alpine.data('bestSellers', () => ({
+                products: [
+                    { name: 'Boondi Mixture', price: '200', image: '/images/snack1.jpg' },
+                    { name: 'Pappu Chekkalu', price: '200', image: '/images/snack2.jpg' },
+                    { name: 'Mixture', price: '200', image: '/images/snack3.jpg' },
+                    { name: 'Murukulu', price: '200', image: '/images/snack4.jpg' },
+                    { name: 'Kaarapposa', price: '200', image: '/images/snack5.jpg' },
+                    { name: 'Chekodilu', price: '200', image: '/images/snack6.jpg' },
+                ]
+            }));
+        });
+    </script>
+
+</head>
+
+<body class="bg-brand-peach">
+
+    <!-- Header -->
+
+    <div id="header" class="md:hidden lg:hidden"></div>
+
+    <header
+        class="font-Borniarte sticky top-0 z-50 bg-brand-pink text-[18px] text-white ps-40 py-1 flex justify-between items-center hidden md:flex">
+        <nav class="flex gap-20">
+            <a href="index.html" class="hover:text-brand-yellow text-brand-yellow">Home</a>
+            <a href="shop.html" class="hover:text-brand-yellow">Shop</a>
+            <a href="about-us.html" class="hover:text-brand-yellow">About</a>
+            <a href="contact-us.html" class="hover:text-brand-yellow">Contact</a>
+        </nav>
+
+        <a href="index.html"> <img src="/images/logo.png" alt="Logo" class="h-23 items-center" />
+        </a>
+        <div class="flex gap-10 pe-10 items-center">
+            <a href="bulk-orders.html" class="hover:text-brand-yellow">Bulk Order</a>
+            <a href="giftboxes.html" class="hover:text-brand-yellow">Gift Box</a>
+            <div class="flex gap-10 pe-20 items-center text-xl">
+                <a href="wishlist.html" class="hover:text-brand-yellow"><i class="fas fa-heart"></i></a>
+                <a href="#" class="hover:text-brand-yellow"><i class="fas fa-search"></i></a>
+                <a href="profile.html" class="hover:text-brand-yellow"><i class="far fa-user"></i></a>
+                <!-- 🛒 Cart with Hover Popup -->
+                <div class="relative group">
+                    <!-- Cart Icon -->
+                    <a href="cart-cart.html" class="hover:text-brand-yellow text-xl">
+                        <i class="fas fa-shopping-cart"></i>
+                    </a>
+
+                    <!-- Cart Popup -->
+                    <div
+                        class="absolute top-9 right-0 w-[350px] bg-[#fef6e6] text-black rounded-2xl shadow-2xl border border-yellow-300 p-4 hidden group-hover:block z-50">
+                        <div class="text-lg font-Borniarte mb-4 flex justify-between items-center">
+                            <span><i class="fas fa-shopping-cart me-2"></i>Shopping Cart</span>
+                            <i class="fas fa-times text-red-500 cursor-pointer text-md"></i>
+                        </div>
+
+                        <!-- Cart Items -->
+                        <div class="space-y-3 overflow-y-auto">
+                            <!-- Single Cart Item -->
+                            <div class="flex gap-3 border border-yellow-300 p-2 rounded-xl">
+                                <img src="/images/snack1.jpg" class="w-16 h-16 object-cover rounded" alt="Product" />
+                                <div class="flex-1">
+                                    <div class="flex justify-between text-sm">
+                                        ₹1300.00
+                                        <i class="fas fa-trash text-red-500"></i>
+                                    </div>
+                                    <p class="text-sm text-gray-700">Premium Dry Fruit Sweet Combo</p>
+                                    <div class="flex items-center gap-1 mt-1 text-sm">
+                                        <div class="border px-1">-</div>
+                                        <span>1</span>
+                                        <div class="border px-1">+</div>
+                                        <span>Grams</span>
+                                        <div class="bg-black text-white px-2 py-0.5 rounded">500g</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex gap-3 border border-yellow-300 p-2 rounded-xl">
+                                <img src="/images/snack1.jpg" class="w-16 h-16 object-cover rounded" alt="Product" />
+                                <div class="flex-1">
+                                    <div class="flex justify-between text-sm">
+                                        ₹1300.00
+                                        <i class="fas fa-trash text-red-500"></i>
+                                    </div>
+                                    <p class="text-sm text-gray-700">Premium Dry Fruit Sweet Combo</p>
+                                    <div class="flex items-center gap-1 mt-1 text-sm">
+                                        <div class="border px-1">-</div>
+                                        <span>1</span>
+                                        <div class="border px-1">+</div>
+                                        <span>Grams</span>
+                                        <div class="bg-black text-white px-2 py-0.5 rounded">500g</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex gap-3 border border-yellow-300 p-2 rounded-xl">
+                                <img src="/images/snack1.jpg" class="w-16 h-16 object-cover rounded" alt="Product" />
+                                <div class="flex-1">
+                                    <div class="flex justify-between text-sm">
+                                        ₹1300.00
+                                        <i class="fas fa-trash text-red-500"></i>
+                                    </div>
+                                    <p class="text-sm text-gray-700">Premium Dry Fruit Sweet Combo</p>
+                                    <div class="flex items-center gap-1 mt-1 text-sm">
+                                        <div class="border px-1">-</div>
+                                        <span>1</span>
+                                        <div class="border px-1">+</div>
+                                        <span>Grams</span>
+                                        <div class="bg-black text-white px-2 py-0.5 rounded">500g</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- You can duplicate above for more items -->
+                        </div>
+
+                        <!-- Total and Checkout -->
+                        <div class="mt-4 border-t pt-3 text-sm">
+                            <div class="flex justify-between">
+                                <span>Estimated Total</span>
+                                <span class="text-xl">₹5,439.8</span>
+                            </div>
+                            <p class="text-[12px] text-gray-500 mt-1">Taxes included. Discounts and shipping calculated
+                                at
+                                checkout.</p>
+                            <button
+                                class="bg-pink-600 text-white w-full mt-3 py-1.5 text-sm flex items-center justify-center gap-2">
+                                Checkout <i class="fas fa-arrow-right text-sm"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+
+    <!-- Banner Section -->
+
+    <section class="py-1 md:py-16 pb-10 relative overflow-hidden bg-no-repeat bg-center bg-cover"
+        style="background-image: url('/images/background-image1.png');">
+
+
+        <!-- Background Flowers -->
+        <img src="/images/flower1.png" class="absolute top-0 left-0 w-[40px] md:w-[150px] pt-5 z-0 block"
+            alt="left flower" />
+
+        <img src="/images/flower2.png" class="absolute bottom-0 right-0 w-[40px] md:w-[150px] mb-5 z-0 block"
+            alt="right flower" />
+
+
+        <!-- Content Section -->
+        <div class="relative z-10 max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-2 items-center gap-10 px-6 md:px-12">
+
+            <!-- LEFT TEXT -->
+            <div class="pt-10 ps-5 md:ps-20  w-[250px] md:w-[650px] text-start md:text-left">
+                <p class="text-brand-pink text-[16px] md:text-[26px] font-medium font-Borniarte">Welcome to Alanati
+                    Pindivantalu</p>
+                <h1 class="font-Quling text-xl md:text-5xl text-brand-pink leading-tight my-2 md:my-3">
+                    Traditional & Authentic Indian Sweets
+                </h1>
+                <p class="font-Borniarte text-brand-pink text-[15px] md:text-[22px] mt-1 md:mt-3">
+                    Celebrate Tradition with Every Box!
+                </p>
+                <p class="font-Borniarte text-brand-pink text-[12px] md:text-[18px] mt-1">
+                    Thoughtfully packed Telugu sweets & snacks – perfect for gifting.
+                </p>
+                <a href="shop.html"
+                    class="font-Quling inline-block mt-3 md:mt-6 text-[8px] md:text-xl bg-brand-pink text-white px-4 py-1 pb-1 md:px-6  md:py-2 rounded-full hover:bg-brand-yellow transition-all duration-500 ease-in-out">
+                    Shop now →
+                </a>
+            </div>
+
+            <!-- RIGHT AUTO IMAGE SLIDER -->
+            <div x-data="{
+            images: [
+              '/images/snack1.jpg',
+              '/images/snack2.jpg',
+              '/images/snack3.jpg',
+              '/images/snack4.jpg',
+              '/images/snack5.jpg'
+            ],
+            current: 0,
+            start() {
+              setInterval(() => {
+                this.current = (this.current + 1) % this.images.length;
+              }, 2000);
+            }
+        }" x-init="start" class="flex justify-center items-center">
+                <div
+                    class="relative w-[120px] h-[120px] md:w-[350px] ms-10 md:h-[350px] rounded-full overflow-hidden shadow-xl">
+                    <img :src="images[current]" alt="Sweet Image"
+                        class="w-full h-full object-cover transition-all duration-700" />
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- Decorative Border at Bottom -->
+    <div class="">
+        <img src="/images/frame1.png" alt="Bottom Border" class="w-full h-[20px] md:h-auto">
+    </div>
+
+
+    <!-- FLASH‑SALE — timer + carousel -->
+    <section class="px-4 sm:px-6 md:px-20 py-14" x-data="flashCarousel" x-init="init()">
+
+        <!-- Main Flex Layout -->
+        <div class="flex flex-col lg:flex-row gap-10 lg:gap-20 items-center">
+            <!-- LEFT: Flash Sale + Timer -->
+            <div class="w-full lg:w-1/2 flex md:flex-col">
+                <div>
+                    <h2
+                        class="text-xl sm:text-2xl md:text-3xl text-brand-pink md:text-left font-Borniarte mb-2 sm:mb-3 md:mb-4">
+                        Flash Sale!</h2>
+                    <p
+                        class="text-xs sm:text-sm md:text-[18px] text-gray-600 md:text-left font-Typhone mb-4 sm:mb-5 md:mb-6">
+                        Hurry Up! The offer is limited. Grab while it lasts
+                    </p>
+                </div>
+
+                <!-- TIMER BOX -->
+                <div x-data="countdownTimer(920)" x-init="startTimer"
+                    class="bg-[#d36f25] text-white p-3 sm:p-4 md:p-6 rounded-xl w-[full] max-w-[260px] sm:max-w-sm md:max-w-md shadow-md mx-auto lg:mx-0">
+                    <div class="flex justify-between gap-3 sm:gap-4 md:gap-6 text-center">
+                        <template x-for="(unit, index) in ['days','hours','minutes','seconds']" :key="unit">
+                            <div class="flex items-center">
+                                <div>
+                                    <div class="bg-[#883f00] px-3 sm:px-4 md:px-5 py-2 md:py-3 rounded-md text-sm sm:text-base md:text-2xl font-Typhone"
+                                        x-text="$data[unit]"></div>
+                                    <span class="block mt-1 text-[10px] sm:text-xs md:text-md font-Borniarte capitalize"
+                                        x-text="unit"></span>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                    <div class="mt-3 sm:mt-4 h-1 w-full bg-white/30 rounded-full overflow-hidden">
+                        <div class="h-full bg-brand-pink w-3/4"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT: Product Carousel -->
+            <div x-data="flashCarousel" x-init="init" class="relative group/main w-full lg:w-1/2">
+                <!-- Arrows -->
+                <button @click="prev"
+                    class="absolute left-0 top-1/2 -translate-x-1/2 z-10 bg-brand-pink text-white w-8 h-8 md:w-10 md:h-10 rounded-full flex items-center justify-center opacity-0 pointer-events-none group-hover/main:opacity-100 group-hover/main:pointer-events-auto transition duration-300 hover:bg-[#b8085b]">
+                    <i class="fas fa-chevron-left text-xs md:text-sm"></i>
+                </button>
+
+                <button @click="next"
+                    class="absolute right-0 top-1/2 translate-x-1/2 z-10 bg-brand-pink text-white w-8 h-8 md:w-10 md:h-10 rounded-full flex items-center justify-center opacity-0 pointer-events-none group-hover/main:opacity-100 group-hover/main:pointer-events-auto transition duration-300 hover:bg-[#b8085b]">
+                    <i class="fas fa-chevron-right text-xs md:text-sm"></i>
+                </button>
+
+                <!-- See All -->
+                <div class="flex justify-end w-full mb-2">
+                    <a href="flash-sale.html"
+                        class="text-brand-pink text-base md:text-xl me-4 md:me-10 pe-1 md:pe-3 font-Borniarte hover:underline">See
+                        All</a>
+                </div>
+
+                <!-- Scrollable Items -->
+                <div x-ref="track"
+                    class="flex overflow-x-auto gap-4 sm:gap-6 md:gap-10 scroll-smooth snap-mandatory px-1 md:px-0">
+                    <template x-for="item in [
+          { name: 'Gavvalu', image: '/images/snack1.jpg' },
+          { name: 'Ariselu', image: '/images/snack2.jpg' },
+          { name: 'Chekkalu', image: '/images/snack3.jpg' },
+          { name: 'Garelu', image: '/images/snack4.jpg' }
+        ]" :key="item.name">
+                        <div
+                            class="group/card shrink-0 w-[46%] xs:w-[180px] sm:w-[200px] md:w-[260px] snap-start rounded-xl shadow overflow-hidden relative bg-white">
+                            <img :src="item.image" alt=""
+                                class="h-[200px] xs:h-[180px] sm:h-[220px] md:h-[350px] w-full object-cover group-hover/card:scale-105 transition duration-300" />
+                            <button @click="quickView(item)"
+                                class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 opacity-0 group-hover/card:opacity-100 transition-opacity duration-300 bg-white text-brand-pink w-8 h-8 md:w-10 md:h-10 rounded-full flex items-center justify-center">
+                                <i class="fa-regular fa-eye text-sm md:text-lg"></i>
+                            </button>
+                            <div
+                                class="absolute bottom-0 left-0 w-full px-3 sm:px-4 py-1 sm:py-2 bg-gradient-to-t from-black/70 to-transparent text-white">
+                                <h4 class="font-Borniarte text-base sm:text-lg md:text-[22px]" x-text="item.name"></h4>
+                                <div class="text-xs sm:text-sm">
+                                    <span
+                                        class="font-Borniarte text-sm sm:text-base md:text-[20px] text-brand-pink">₹100
+                                        per kg</span>
+                                    <span
+                                        class="font-Borniarte text-xs sm:text-sm md:text-[16px] line-through decoration-[1px] ml-2 text-white">₹250
+                                        per kg</span>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+
+                <!-- 🔍 Quick View Modal -->
+                <div x-show="showQuickView" x-cloak
+                    class="fixed inset-0 bg-black/60 z-50 flex items-center justify-center">
+                    <div class="bg-[#fdf2e9] rounded-xl w-[95%] md:w-[800px] p-6 relative shadow-xl">
+                        <button @click="showQuickView = false"
+                            class="absolute top-3 right-4 text-red-500 text-xl hover:text-red-700">
+                            <i class="fas fa-times"></i>
+                        </button>
+                        <div class="flex flex-col md:flex-row gap-6">
+                            <div>
+                                <img :src="quickViewData?.image" alt="" class="w-full h-64 object-cover rounded-lg" />
+                                <div class="mt-5 flex md:gap-4 gap-5 justify-start">
+                                    <template x-for="n in 3">
+                                        <img :src="quickViewData?.image"
+                                            class="w-24 md:w-28 md:h-22 object-cover rounded-lg border border-gray-300" />
+                                    </template>
+                                </div>
+                            </div>
+
+                            <div class="md:w-1/2">
+                                <h2 class="text-xl md:text-2xl font-bold mb-2 md:mb-5" x-text="quickViewData?.name">
+                                </h2>
+                                <p class="text-lg text-gray-800 font-semibold border-b pb-2 mb-2 md:pb-5 md:mb-5">
+                                    ₹899.00</p>
+                                <p class="text-sm text-gray-600 mb-4 md:mb-8">
+                                    A delightful mix of classic Telugu sweets like Ariselu, Kaju Kathli, Putharekulu,
+                                    and Boondi Laddu. Perfect for festive family getting.
+                                </p>
+                                <div class="flex items-center mb-2 md:mb-4">
+                                    <label class="border-b border-black mr-2 font-semibold">Weight:</label>
+                                    <button class="bg-black text-white px-4 py-2 ms-10">1kg</button>
+                                </div>
+
+                                <!-- Quantity + Buttons -->
+                                <div class="md:mt-8 mt-3 flex flex-wrap gap-2 md:gap-4 items-center">
+                                    <div class="flex border border-black w-fit h-[60px]">
+                                        <div
+                                            class="flex items-center justify-center w-[50px] border-r border-black text-lg font-semibold">
+                                            1</div>
+                                        <div class="flex flex-col divide-y divide-black">
+                                            <button
+                                                class="w-[40px] h-[30px] flex items-center justify-center text-xl font-semibold hover:bg-gray-200">+</button>
+                                            <button
+                                                class="w-[40px] h-[30px] flex items-center justify-center text-xl font-semibold hover:bg-gray-200">−</button>
+                                        </div>
+                                    </div>
+
+                                    <!-- 🛒 Add to Cart Trigger -->
+                                    <button @click="addToCart()"
+                                        class="bg-[#FAB537] px-6 py-4 font-Quling text-brand-pink hover:bg-[#f6ad36] transition-all">
+                                        ADD TO CART
+                                    </button>
+
+                                    <a href="details.html">
+                                        <button
+                                            class="px-4 py-2 rounded-md font-Quling border border-black transition-all">
+                                            View
+                                        </button>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ✅ Add to Cart Popup at Bottom Right -->
+                <div x-show="showAddToCartPopup" x-cloak x-transition:enter="transition ease-out duration-300"
+                    x-transition:enter-start="opacity-0 translate-y-5 scale-95"
+                    x-transition:enter-end="opacity-100 translate-y-0 scale-100"
+                    x-transition:leave="transition ease-in duration-200"
+                    x-transition:leave-start="opacity-100 scale-100" x-transition:leave-end="opacity-0 scale-95"
+                    class="fixed bottom-5 right-5 z-[60]">
+
+                    <div
+                        class="bg-[#fdf2e9] rounded-2xl px-6 py-5 w-[300px] text-center relative shadow-lg border border-gray-200">
+                        <button @click="showAddToCartPopup = false"
+                            class="absolute top-3 right-4 text-red-500 text-lg hover:text-red-700">
+                            <i class="fas fa-times"></i>
+                        </button>
+                        <img :src="quickViewData?.image" alt="item image"
+                            class="w-full h-40 object-cover rounded-md mb-4" />
+                        <p class="text-lg font-Borniarte mb-4">Added to cart</p>
+                        <a href="cart-cart.html"
+                            class="inline-block bg-[#FAB537] text-brand-pink font-Borniarte px-4 py-2 rounded hover:bg-[#f6ad36] transition">
+                            View Cart
+                        </a>
+                    </div>
+                </div>
+
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- Decorative Border at Bottom -->
+    <div class="">
+        <img src="/images/frame2.png" alt="Bottom Border" class="w-full h-[20px] md:h-auto">
+    </div>
+
+    <!-- Featured Products -->
+    <section class="py-10 md:py-14 relative overflow-hidden" x-data="featuredCarousel" x-init="init()">
+
+        <!-- corner flourishes -->
+        <img src="/images/corner1.png" class=" md:block absolute left-0 top-0 w-[50px] md:w-[100px] p-1 md:p-2" alt="">
+        <img src="/images/corner2.png" class=" md:block absolute left-0 bottom-0 w-[50px] md:w-[100px] p-1 md:p-2"
+            alt="">
+        <img src="/images/corner3.png" class=" md:block absolute right-0 top-0 w-[50px] md:w-[100px] p-1 md:p-2" alt="">
+        <img src="/images/corner4.png" class=" md:block absolute right-0 bottom-0  w-[50px] md:w-[100px] p-1 md:p-2"
+            alt="">
+
+        <!-- section title -->
+        <h2 class="text-center text-[20px] md:text-[30px] font-Borniarte text-brand-pink mb-2 md:mb-5 mt-0">
+            Featured products
+        </h2>
+
+        <!-- carousel container -->
+        <div class="relative group w-full px-4 sm:px-10 md:px-16 lg:px-20">
+
+            <!-- LEFT -->
+            <button @click="prev()" x-ref="prevBtn" class="absolute left-2 sm:left-4 md:left-14 top-[35%] sm:top-24 -translate-y-1/2 z-10
+      bg-brand-pink text-white w-7 h-7 md:w-9 md:h-9 rounded-full shadow
+      flex items-center justify-center transition-opacity duration-300">
+                <i class="fas fa-chevron-left text-sm"></i>
+            </button>
+
+            <!-- RIGHT -->
+            <button @click="next()" x-ref="nextBtn" class="absolute right-2 sm:right-4 md:right-14  top-[35%] sm:top-24 -translate-y-1/2 z-10
+      bg-brand-pink text-white w-7 h-7 md:w-9 md:h-9 rounded-full shadow
+      flex items-center justify-center transition-opacity duration-300">
+                <i class="fas fa-chevron-right text-sm"></i>
+            </button>
+
+            <!-- carousel track -->
+            <div x-ref="track" class="flex gap-4 md:gap-10 px-2 py-4 overflow-x-auto scroll-smooth snap-mandatory">
+                <!-- product cards -->
+                <template x-for="item in products" :key="item.image">
+                    <!-- product card wrapper -->
+                    <a href="details.html">
+                        <div
+                            class="shrink-0 w-[150px] md:h-[210px] snap-start text-center hover:scale-110 transition-transform duration-300 ease-out">
+                            <!-- make entire card zoom on hover -->
+                            <div
+                                class="group rounded-xl border-[3px] border-[#FAD879] shadow-[0_0_10px_1px_rgba(0,0,0,0.3)] overflow-hidden mb-3">
+                                <img :src="item.image" alt="" class="object-cover w-full h-[120px] md:h-[140px]" />
+                            </div>
+
+                            <p class="font-Borniarte text-brand-pink text-[14px] md:text-[18px] mb-0"
+                                x-text="item.name">
+                            </p>
+                            <span class="font-Borniarte text-start text-sm md:text-lg">₹ <span
+                                    x-text="item.price"></span></span>
+                        </div>
+                    </a>
+                </template>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- Decorative Border at Bottom -->
+    <div class="">
+        <img src="/images/frame3.png" alt="Bottom Border" class="w-full h-[20px] md:h-auto">
+    </div>
+
+    <!-- Categories -->
+    <section class="py-5 md:py-14 relative overflow-hidden" x-data="categoriesCarousel" x-init="init()">
+        <!-- Section Title -->
+        <h2 class="text-center text-[20px] md:text-[30px] font-Borniarte text-brand-pink mb-2 md:mb-5 mt-0">Categories
+        </h2>
+
+        <!-- Carousel Container -->
+        <div class="relative group w-full px-4 sm:px-10 md:px-20">
+
+            <!-- Left Arrow -->
+            <button @click="prev()" :class="{ 'opacity-40 pointer-events-none': !showLeftBlur }" class="absolute left-3 md:left-16 top-1/2 -translate-y-1/2 z-10
+        bg-brand-pink text-white w-7 h-7 md:w-9 md:h-9 rounded-full shadow
+        flex items-center justify-center transition duration-300">
+                <i class="fas fa-chevron-left text-sm"></i>
+            </button>
+
+            <!-- Carousel Track -->
+            <div x-ref="track"
+                class="flex gap-6 sm:gap-8 overflow-x-auto scroll-smooth snap-x snap-mandatory px-2 py-4">
+                <!-- Card 1 -->
+                <div
+                    class="relative shrink-0 w-[180px] h-[200px] md:w-[230px] md:h-[280px] bg-[#FFE396] rounded-xl text-center p-3 md:p-4">
+                    <!-- Custom right-bottom shadow -->
+                    <div class="absolute inset-0 rounded-xl shadow-[4px_4px_0_0_#EFC56E] -z-10"></div>
+                    <img src="/images/snack1.jpg"
+                        class="mx-auto mb-4 rounded-full w-24 h-24 md:w-36 md:h-36 object-cover border-[3px] border-[#EFC5A7]" />
+                    <p class="text-[16px] md:text-[20px] font-Borniarte text-[#E41F7B] mt-1 md:mt-5">Festive / Gift
+                        Boxes</p>
+                    <p class="font-Borniarte text-[#E41F7B] text-[16px] md:text-[20px] mt-1 md:mt-5">Shop Now</p>
+                </div>
+
+
+                <!-- Card 2 -->
+                <div
+                    class="relative shrink-0 w-[180px] h-[200px] md:w-[230px] md:h-[280px] bg-[#FFE396] rounded-xl text-center p-3 md:p-4">
+                    <!-- Custom right-bottom shadow -->
+                    <div class="absolute inset-0 rounded-xl shadow-[4px_4px_0_0_#EFC56E] -z-10"></div>
+                    <img src="/images/snack2.jpg"
+                        class="mx-auto mb-4 rounded-full w-24 h-24 md:w-36 md:h-36 object-cover border-[3px] border-[#EFC5A7]" />
+                    <p class="text-[16px] md:text-[20px] font-Borniarte text-[#E41F7B] mt-1 md:mt-5">Festive / Gift
+                        Boxes</p>
+                    <p class="font-Borniarte text-[#E41F7B] text-[16px] md:text-[20px] mt-1 md:mt-5">Shop Now</p>
+                </div>
+
+                <!-- Card 3 -->
+                <div
+                    class="relative shrink-0 w-[180px] h-[200px] md:w-[230px] md:h-[280px] bg-[#FFE396] rounded-xl text-center p-3 md:p-4">
+                    <!-- Custom right-bottom shadow -->
+                    <div class="absolute inset-0 rounded-xl shadow-[4px_4px_0_0_#EFC56E] -z-10"></div>
+                    <img src="/images/snack3.jpg"
+                        class="mx-auto mb-4 rounded-full w-24 h-24 md:w-36 md:h-36 object-cover border-[3px] border-[#EFC5A7]" />
+                    <p class="text-[16px] md:text-[20px] font-Borniarte text-[#E41F7B] mt-1 md:mt-5">Festive / Gift
+                        Boxes</p>
+                    <p class="font-Borniarte text-[#E41F7B] text-[16px] md:text-[20px] mt-1 md:mt-5">Shop Now</p>
+                </div>
+
+                <!-- Card 4 -->
+                <div
+                    class="relative shrink-0 w-[180px] h-[200px] md:w-[230px] md:h-[280px] bg-[#FFE396] rounded-xl text-center p-3 md:p-4">
+                    <!-- Custom right-bottom shadow -->
+                    <div class="absolute inset-0 rounded-xl shadow-[4px_4px_0_0_#EFC56E] -z-10"></div>
+                    <img src="/images/snack4.jpg"
+                        class="mx-auto mb-4 rounded-full w-24 h-24 md:w-36 md:h-36 object-cover border-[3px] border-[#EFC5A7]" />
+                    <p class="text-[16px] md:text-[20px] font-Borniarte text-[#E41F7B] mt-1 md:mt-5">Festive / Gift
+                        Boxes</p>
+                    <p class="font-Borniarte text-[#E41F7B] text-[16px] md:text-[20px] mt-1 md:mt-5">Shop Now</p>
+                </div>
+
+                <!-- Card 5 -->
+                <div
+                    class="relative shrink-0 w-[180px] h-[200px] md:w-[230px] md:h-[280px] bg-[#FFE396] rounded-xl text-center p-3 md:p-4">
+                    <!-- Custom right-bottom shadow -->
+                    <div class="absolute inset-0 rounded-xl shadow-[4px_4px_0_0_#EFC56E] -z-10"></div>
+                    <img src="/images/snack5.jpg"
+                        class="mx-auto mb-4 rounded-full w-24 h-24 md:w-36 md:h-36 object-cover border-[3px] border-[#EFC5A7]" />
+                    <p class="text-[16px] md:text-[20px] font-Borniarte text-[#E41F7B] mt-1 md:mt-5">Festive / Gift
+                        Boxes</p>
+                    <p class="font-Borniarte text-[#E41F7B] text-[16px] md:text-[20px] mt-1 md:mt-5">Shop Now</p>
+                </div>
+
+                <!-- Card 6 -->
+                <div
+                    class="relative shrink-0 w-[180px] h-[200px] md:w-[230px] md:h-[280px] bg-[#FFE396] rounded-xl text-center p-3 md:p-4">
+                    <!-- Custom right-bottom shadow -->
+                    <div class="absolute inset-0 rounded-xl shadow-[4px_4px_0_0_#EFC56E] -z-10"></div>
+                    <img src="/images/snack1.jpg"
+                        class="mx-auto mb-4 rounded-full w-24 h-24 md:w-36 md:h-36 object-cover border-[3px] border-[#EFC5A7]" />
+                    <p class="text-[16px] md:text-[20px] font-Borniarte text-[#E41F7B] mt-1 md:mt-5">Festive / Gift
+                        Boxes</p>
+                    <p class="font-Borniarte text-[#E41F7B] text-[16px] md:text-[20px] mt-1 md:mt-5">Shop Now</p>
+                </div>
+
+                <!-- Card 7 -->
+                <div
+                    class="relative shrink-0 w-[180px] h-[200px] md:w-[230px] md:h-[280px] bg-[#FFE396] rounded-xl text-center p-3 md:p-4">
+                    <!-- Custom right-bottom shadow -->
+                    <div class="absolute inset-0 rounded-xl shadow-[4px_4px_0_0_#EFC56E] -z-10"></div>
+                    <img src="/images/snack2.jpg"
+                        class="mx-auto mb-4 rounded-full w-24 h-24 md:w-36 md:h-36 object-cover border-[3px] border-[#EFC5A7]" />
+                    <p class="text-[16px] md:text-[20px] font-Borniarte text-[#E41F7B] mt-1 md:mt-5">Festive / Gift
+                        Boxes</p>
+                    <p class="font-Borniarte text-[#E41F7B] text-[16px] md:text-[20px] mt-1 md:mt-5">Shop Now</p>
+                </div>
+
+                <!-- Card 8 -->
+                <div
+                    class="relative shrink-0 w-[180px] h-[200px] md:w-[230px] md:h-[280px] bg-[#FFE396] rounded-xl text-center p-3 md:p-4">
+                    <!-- Custom right-bottom shadow -->
+                    <div class="absolute inset-0 rounded-xl shadow-[4px_4px_0_0_#EFC56E] -z-10"></div>
+                    <img src="/images/snack3.jpg"
+                        class="mx-auto mb-4 rounded-full w-24 h-24 md:w-36 md:h-36 object-cover border-[3px] border-[#EFC5A7]" />
+                    <p class="text-[16px] md:text-[20px] font-Borniarte text-[#E41F7B] mt-1 md:mt-5">Festive / Gift
+                        Boxes</p>
+                    <p class="font-Borniarte text-[#E41F7B] text-[16px] md:text-[20px] mt-1 md:mt-5">Shop Now</p>
+                </div>
+
+                <!-- Card 9 -->
+                <div
+                    class="relative shrink-0 w-[180px] h-[200px] md:w-[230px] md:h-[280px] bg-[#FFE396] rounded-xl text-center p-3 md:p-4">
+                    <!-- Custom right-bottom shadow -->
+                    <div class="absolute inset-0 rounded-xl shadow-[4px_4px_0_0_#EFC56E] -z-10"></div>
+                    <img src="/images/snack4.jpg"
+                        class="mx-auto mb-4 rounded-full w-24 h-24 md:w-36 md:h-36 object-cover border-[3px] border-[#EFC5A7]" />
+                    <p class="text-[16px] md:text-[20px] font-Borniarte text-[#E41F7B] mt-1 md:mt-5">Festive / Gift
+                        Boxes</p>
+                    <p class="font-Borniarte text-[#E41F7B] text-[16px] md:text-[20px] mt-1 md:mt-5">Shop Now</p>
+                </div>
+
+                <!-- Card 10 -->
+                <div
+                    class="relative shrink-0 w-[180px] h-[200px] md:w-[230px] md:h-[280px] bg-[#FFE396] rounded-xl text-center p-3 md:p-4">
+                    <!-- Custom right-bottom shadow -->
+                    <div class="absolute inset-0 rounded-xl shadow-[4px_4px_0_0_#EFC56E] -z-10"></div>
+                    <img src="/images/snack5.jpg"
+                        class="mx-auto mb-4 rounded-full w-24 h-24 md:w-36 md:h-36 object-cover border-[3px] border-[#EFC5A7]" />
+                    <p class="text-[16px] md:text-[20px] font-Borniarte text-[#E41F7B] mt-1 md:mt-5">Festive / Gift
+                        Boxes</p>
+                    <p class="font-Borniarte text-[#E41F7B] text-[16px] md:text-[20px] mt-1 md:mt-5">Shop Now</p>
+                </div>
+            </div>
+
+            <!-- Right Arrow -->
+            <button @click="next()" :class="{ 'opacity-40 pointer-events-none': !showRightBlur }" class="absolute right-0 md:right-16 top-1/2 -translate-y-1/2 z-10
+           bg-brand-pink text-white w-7 h-7 md:w-9 md:h-9 rounded-full shadow
+           flex items-center justify-center transition duration-300">
+                <i class="fas fa-chevron-right text-sm"></i>
+            </button>
+
+        </div>
+
+        <!-- Why Alanati -->
+        <div class="max-w-6xl mx-auto px-6 text-center mt-10">
+            <!-- Title -->
+            <h3 class="text-[20px] md:text-[28px] text-brand-pink font-Borniarte mb-10">
+                Why Alanati?
+            </h3>
+
+            <!-- Scrollable Row -->
+            <div class="flex overflow-x-auto gap-0 md:gap-10 justify-start md:justify-center px-0 pb-2">
+                <!-- 1 -->
+                <div class="flex flex-col items-center min-w-[140px] md:min-w-[150px] shrink-0">
+                    <img src="/images/why1.png" alt="Farm-Fresh Flavors" class="w-14 md:w-20 mb-5">
+                    <p class="text-brand-pink font-Borniarte text-[14px] md:text-[18px]">Farm-Fresh Flavors</p>
+                </div>
+
+                <!-- 2 -->
+                <div class="flex flex-col items-center min-w-[140px] md:min-w-[150px] shrink-0">
+                    <img src="/images/why2.png" alt="No Preservatives" class="w-14 md:w-20 mb-5">
+                    <p class="text-brand-pink font-Borniarte text-[14px] md:text-[18px]">No Preservatives</p>
+                </div>
+
+                <!-- 3 -->
+                <div class="flex flex-col items-center min-w-[140px] md:min-w-[150px] shrink-0">
+                    <img src="/images/why3.png" alt="Authentic Ingredients" class="w-14 md:w-20 mb-5">
+                    <p class="text-brand-pink font-Borniarte text-[14px] md:text-[18px]">Authentic Ingredients</p>
+                </div>
+
+                <!-- 4 -->
+                <div class="flex flex-col items-center min-w-[140px] md:min-w-[150px] shrink-0">
+                    <img src="/images/why4.png" alt="Quality Packaging" class="w-14 md:w-20 mb-5">
+                    <p class="text-brand-pink font-Borniarte text-[14px] md:text-[18px]">Quality Packaging</p>
+                </div>
+
+                <!-- 5 -->
+                <div class="flex flex-col items-center min-w-[140px] md:min-w-[150px] shrink-0">
+                    <img src="/images/why5.png" alt="Traditional Recipe" class="w-14 md:w-20 mb-5">
+                    <p class="text-brand-pink font-Borniarte text-[14px] md:text-[18px]">Traditional Recipe</p>
+                </div>
+            </div>
+        </div>
+
+
+    </section>
+
+
+    <!-- Decorative Border at Bottom -->
+    <div class="">
+        <img src="/images/frame4.png" alt="Bottom Border" class="w-full h-[20px] md:h-auto">
+        <img src="/images/frame5.png" alt="Bottom Border" class="w-full h-[20px] md:h-auto">
+    </div>
+
+    <!-- New Arrivals Section -->
+    <section class="py-10" x-data="newArrivalsCarousel()" x-init="init()">
+        <div class="max-w-8xl px-4 sm:px-6 md:px-12 lg:px-20">
+            <!-- Title -->
+            <h2 class="text-[20px] sm:text-[24px] md:text-[28px] font-Borniarte text-center text-brand-pink mb-3">
+                New Arrivals
+            </h2>
+
+            <!-- See All -->
+            <div class="flex justify-end w-full mb-2">
+                <a href="#" class="text-brand-pink text-base sm:text-lg md:text-xl me-2 font-Borniarte hover:underline">
+                    See All
+                </a>
+            </div>
+
+            <!-- Carousel -->
+            <div class="relative group/main w-full">
+                <!-- Left Arrow -->
+                <button @click="prev()" x-ref="prevBtn" class="absolute left-1 top-1/2 -translate-y-1/2 -translate-x-1/2 z-20
+                   bg-brand-pink text-white w-9 h-9 rounded-full flex items-center justify-center
+                   opacity-0 pointer-events-none group-hover/main:opacity-100 group-hover/main:pointer-events-auto
+                   transition duration-300 hover:bg-[#b8085b]">
+                    <i class="fas fa-chevron-left text-sm"></i>
+                </button>
+
+                <!-- Right Arrow -->
+                <button @click="next()" x-ref="nextBtn" class="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/2 z-20
+                   bg-brand-pink text-white w-9 h-9 rounded-full flex items-center justify-center
+                   opacity-0 pointer-events-none group-hover/main:opacity-100 group-hover/main:pointer-events-auto
+                   transition duration-300 hover:bg-[#b8085b]">
+                    <i class="fas fa-chevron-right text-sm"></i>
+                </button>
+
+                <!-- Track -->
+                <div x-ref="track"
+                    class="flex overflow-x-auto gap-6 sm:gap-8 md:gap-10 scroll-smooth snap-mandatory px-2 pb-4">
+                    <template x-for="item in items" :key="item.image">
+                        <div
+                            class="group/card shrink-0 w-[200px] sm:w-[230px] md:w-[260px] snap-start rounded-2xl shadow overflow-hidden relative bg-white">
+                            <img :src="item.image" alt=""
+                                class="h-[200px] sm:h-[300px] md:h-[350px] w-full object-cover group-hover/card:scale-105 transition duration-300" />
+
+                            <!-- Eye Button -->
+                            <button @click="quickView(item)" class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10
+                               opacity-0 group-hover/card:opacity-100 transition-opacity duration-300
+                               bg-white text-brand-pink w-10 h-10 rounded-full flex items-center justify-center">
+                                <i class="fa-regular fa-eye text-lg"></i>
+                            </button>
+
+                            <!-- Name & Price -->
+                            <div
+                                class="absolute bottom-0 left-0 w-full py-2 bg-gradient-to-t from-black/70 to-transparent">
+                                <div class="w-full h-px bg-[#EDEDED] mb-2"></div>
+                                <h4 class="font-Borniarte text-[18px] sm:text-[20px] md:text-[22px] text-brand-yellow px-5"
+                                    x-text="item.name"></h4>
+                                <div class="text-sm px-5">
+                                    <span
+                                        class="font-Borniarte text-[16px] sm:text-[18px] md:text-[20px] text-white">₹100</span>
+                                    <span
+                                        class="font-Borniarte text-[14px] sm:text-[15px] md:text-[16px] line-through decoration-[1px] ml-2 text-white">₹250</span>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+
+                <!-- Quick View Modal -->
+                <div x-show="showQuickView" x-cloak
+                    class="fixed inset-0 bg-black/60 z-50 flex items-center justify-center">
+                    <div class="bg-[#fdf2e9] rounded-xl w-[95%] md:w-[800px] p-6 relative shadow-xl">
+                        <button @click="showQuickView = false"
+                            class="absolute top-3 right-4 text-red-500 text-xl hover:text-red-700">
+                            <i class="fas fa-times"></i>
+                        </button>
+                        <div class="flex flex-col md:flex-row gap-6">
+                            <div>
+                                <img :src="quickViewData.image" alt="" class="w-full h-64 object-cover rounded-lg" />
+                                <div class="mt-5 flex md:gap-4 gap-5 justify-start">
+                                    <template x-for="n in 3">
+                                        <img :src="quickViewData.image"
+                                            class="w-24 md:w-28 md:h-22 object-cover rounded-lg border border-gray-300" />
+                                    </template>
+                                </div>
+                            </div>
+                            <div class="md:w-1/2">
+                                <h2 class="text-xl md:text-2xl font-bold mb-2 md:mb-5" x-text="quickViewData.name"></h2>
+                                <p class="text-lg text-gray-800 font-semibold border-b pb-2 mb-2 md:pb-5 md:mb-5">
+                                    ₹899.00</p>
+                                <p class="text-sm text-gray-600 mb-4 md:mb-8">
+                                    A delightful mix of classic Telugu sweets like Ariselu, Kaju Kathli, Putharekulu,
+                                    and Boondi Laddu. Perfect for festive family getting.
+                                </p>
+                                <div class="flex items-center mb-2 md:mb-4">
+                                    <label class="border-b border-black mr-2 font-semibold">Weight:</label>
+                                    <button class="bg-black text-white px-4 py-2 ms-10">1kg</button>
+                                </div>
+
+                                <!-- Quantity Selector -->
+                                <div class="md:mt-8 mt-3 flex flex-wrap gap-2 md:gap-4 items-center">
+                                    <div class="flex border border-black w-fit h-[60px]">
+                                        <div
+                                            class="flex items-center justify-center w-[50px] border-r border-black text-lg font-semibold">
+                                            1</div>
+                                        <div class="flex flex-col divide-y divide-black">
+                                            <button
+                                                class="w-[40px] h-[30px] flex items-center justify-center text-xl font-semibold hover:bg-gray-200">+</button>
+                                            <button
+                                                class="w-[40px] h-[30px] flex items-center justify-center text-xl font-semibold hover:bg-gray-200">−</button>
+                                        </div>
+                                    </div>
+                                    <button @click="showAddToCartPopup = true"
+                                        class="bg-[#FAB537] px-6 py-4 font-Quling text-brand-pink hover:bg-[#f6ad36] transition-all">
+                                        ADD TO CART
+                                    </button>
+                                    <a href="details.html">
+                                        <button
+                                            class="px-4 py-2 rounded-md font-Quling border border-black transition-all">View</button>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Add to Cart Popup -->
+                <div x-show="showAddToCartPopup" x-cloak x-transition:enter="transition ease-out duration-300"
+                    x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100"
+                    x-transition:leave="transition ease-in duration-200"
+                    x-transition:leave-start="opacity-100 scale-100" x-transition:leave-end="opacity-0 scale-95"
+                    class="fixed bottom-5 right-5 z-[60]">
+                    <div class="bg-[#fdf2e9] rounded-2xl px-6 py-5 w-[300px] text-center relative shadow-lg">
+                        <button @click="showAddToCartPopup = false" class="absolute top-3 right-4 text-red-500 text-lg">
+                            <i class="fas fa-times"></i>
+                        </button>
+                        <img :src="quickViewData?.image" alt="item image"
+                            class="w-full h-40 object-cover rounded-md mb-4" />
+                        <p class="text-lg font-Borniarte mb-4">Added to cart</p>
+                        <a href="cart-cart.html"
+                            class="inline-block bg-[#FAB537] text-brand-pink font-Borniarte px-4 py-2 rounded hover:bg-[#f6ad36] transition">
+                            View Cart
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- Decorative Border at Bottom -->
+    <div class="">
+        <img src="/images/frame6.png" alt="Bottom Border" class="w-full h-[20px] md:h-auto">
+    </div>
+
+    <!-- Best Sellers Section -->
+    <section class="py-5 md:py-12 relative overflow-hidden" x-data="bestSellers">
+        <!-- Main Container -->
+        <div class="px-5 sm:px-10 md:px-20 lg:px-40 relative">
+            <!-- Title + See All -->
+            <div class="flex justify-center items-center mb-3 md:mb-6 relative">
+                <img src="/images/elephant-left.png"
+                    class=" md:block absolute left-0 md:left-20 top-0 w-[100px] md:w-[170px]" alt="elephant" />
+                <h2 class="text-[20px] md:text-[30px] mt-5 font-Borniarte text-brand-pink text-center">Best Sellers</h2>
+                <img src="/images/elephant-right.png"
+                    class=" md:block absolute right-0 md:right-20 top-0 w-[100px] md:w-[170px]" alt="elephant" />
+            </div>
+
+            <!-- See All Link -->
+            <div class="flex justify-end w-full mb-2">
+                <a href="#" class="text-brand-pink text-base sm:text-lg md:text-xl me-2 font-Borniarte hover:underline">
+                    See All
+                </a>
+            </div>
+
+            <div x-data="quickViewHandler()">
+                <!-- Product Grid -->
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-6 sm:gap-8 md:gap-10 lg:gap-12">
+                    <template x-for="item in products" :key="item.image">
+                        <div class="relative overflow-hidden rounded-xl shadow-lg group">
+                            <!-- Product Image -->
+                            <img :src="item.image" :alt="item.name"
+                                class="w-full md:h-[220px] h-[200px] sm:h-[250px] object-cover" />
+
+                            <!-- Overlay -->
+                            <div
+                                class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-700 flex flex-col justify-center items-center text-center px-4 z-10">
+
+                                <!-- Product Name -->
+                                <h4 class="text-brand-yellow text-xl md:text-2xl sm:text-3xl font-Borniarte mb-3"
+                                    x-text="item.name"></h4>
+
+                                <!-- Price -->
+                                <p class="text-white text-lg md:text-xl sm:text-2xl font-Borniarte mb-5">
+                                    ₹ <span x-text="item.price"></span>
+                                    <span class="text-base sm:text-xl font-Borniarte">per 500g</span>
+                                </p>
+
+                                <!-- Action Icons -->
+                                <div class="flex gap-4 text-white text-xl sm:text-2xl mb-5">
+                                    <!-- Wishlist -->
+                                    <div class="relative">
+                                        <i class="fa-regular fa-heart cursor-pointer peer"></i>
+                                        <div
+                                            class="absolute -top-8 left-1/2 -translate-x-1/2 bg-black text-white text-xs px-2 py-1 rounded-lg w-[100px] opacity-0 peer-hover:opacity-100 transition duration-300 pointer-events-none">
+                                            Add to wishlist
+                                        </div>
+                                    </div>
+
+                                    <!-- More Details -->
+                                    <a href="details.html">
+                                        <div class="relative">
+                                            <i class="fa-solid fa-ellipsis cursor-pointer peer"></i>
+                                            <div
+                                                class="absolute -top-8 left-1/2 -translate-x-1/2 bg-black text-white text-xs px-2 py-1 rounded-lg w-[100px] opacity-0 peer-hover:opacity-100 transition duration-300 pointer-events-none">
+                                                More details
+                                            </div>
+                                        </div>
+                                    </a>
+
+                                    <!-- Quick View -->
+                                    <div class="relative">
+                                        <i class="fa-solid fa-expand cursor-pointer peer"
+                                            @click="openQuickView(item)"></i>
+                                        <div
+                                            class="absolute -top-8 left-1/2 -translate-x-1/2 bg-black text-white text-xs px-2 py-1 rounded-lg w-[100px] opacity-0 peer-hover:opacity-100 transition duration-300 pointer-events-none">
+                                            Quick view
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Decorative Flower -->
+                                <img src="/images/flower.png" alt="flourish" class="w-34 md:w-38 sm:w-28 mt-1" />
+                            </div>
+                        </div>
+                    </template>
+                </div>
+
+                <!-- Quick View Modal -->
+                <div x-show="showQuickView" x-cloak
+                    class="fixed inset-0 bg-black/60 z-50 flex items-center justify-center">
+                    <div class="bg-[#fdf2e9] rounded-xl w-[95%] md:w-[800px] p-6 relative shadow-xl">
+                        <button @click="showQuickView = false"
+                            class="absolute top-3 right-4 text-red-500 text-xl hover:text-red-700">
+                            <i class="fas fa-times"></i>
+                        </button>
+                        <div class="flex flex-col md:flex-row gap-6">
+                            <div>
+                                <img :src="quickViewData.image" alt="" class="w-full h-64 object-cover rounded-lg" />
+                                <div class="mt-5 flex md:gap-4 gap-5 justify-start">
+                                    <template x-for="n in 3">
+                                        <img :src="quickViewData.image"
+                                            class="w-24 md:w-28 md:h-22 object-cover rounded-lg border border-gray-300" />
+                                    </template>
+                                </div>
+                            </div>
+                            <div class="md:w-1/2">
+                                <h2 class="text-xl md:text-2xl font-bold mb-2 md:mb-5" x-text="quickViewData.name"></h2>
+                                <p class="text-lg text-gray-800 font-semibold border-b pb-2 mb-2 md:pb-5 md:mb-5">
+                                    ₹899.00</p>
+                                <p class="text-sm text-gray-600 mb-4 md:mb-8">
+                                    A delightful mix of classic Telugu sweets like Ariselu, Kaju Kathli, Putharekulu,
+                                    and Boondi Laddu. Perfect for festive family getting.
+                                </p>
+                                <div class="flex items-center mb-2 md:mb-4">
+                                    <label class="border-b border-black mr-2 font-semibold">Weight:</label>
+                                    <button class="bg-black text-white px-4 py-2 ms-10">1kg</button>
+                                </div>
+
+                                <!-- Quantity Selector -->
+                                <div class="md:mt-8 mt-3 flex flex-wrap gap-2 md:gap-4 items-center">
+                                    <div class="flex border border-black w-fit h-[60px]">
+                                        <div
+                                            class="flex items-center justify-center w-[50px] border-r border-black text-lg font-semibold">
+                                            1</div>
+                                        <div class="flex flex-col divide-y divide-black">
+                                            <button
+                                                class="w-[40px] h-[30px] flex items-center justify-center text-xl font-semibold hover:bg-gray-200">+</button>
+                                            <button
+                                                class="w-[40px] h-[30px] flex items-center justify-center text-xl font-semibold hover:bg-gray-200">−</button>
+                                        </div>
+                                    </div>
+                                    <button @click="showAddToCartPopup = true"
+                                        class="bg-[#FAB537] px-6 py-4 font-Quling text-brand-pink hover:bg-[#f6ad36] transition-all">
+                                        ADD TO CART
+                                    </button>
+                                    <a href="details.html">
+                                        <button
+                                            class="px-4 py-2 rounded-md font-Quling border border-black transition-all">View</button>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Add to Cart Popup -->
+                <div x-show="showAddToCartPopup" x-cloak x-transition:enter="transition ease-out duration-300"
+                    x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100"
+                    x-transition:leave="transition ease-in duration-200"
+                    x-transition:leave-start="opacity-100 scale-100" x-transition:leave-end="opacity-0 scale-95"
+                    class="fixed bottom-5 right-5 z-[60]">
+                    <div class="bg-[#fdf2e9] rounded-2xl px-6 py-5 w-[300px] text-center relative shadow-lg">
+                        <button @click="showAddToCartPopup = false" class="absolute top-3 right-4 text-red-500 text-lg">
+                            <i class="fas fa-times"></i>
+                        </button>
+                        <img :src="quickViewData?.image" alt="item image"
+                            class="w-full h-40 object-cover rounded-md mb-4" />
+                        <p class="text-lg font-Borniarte mb-4">Added to cart</p>
+                        <a href="cart-cart.html"
+                            class="inline-block bg-[#FAB537] text-brand-pink font-Borniarte px-4 py-2 rounded hover:bg-[#f6ad36] transition">
+                            View Cart
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Mandala Corners -->
+        <img src="/images/flower1.png" class="hidden md:block absolute bottom-0 left-0 w-[100px]" alt="mandala" />
+        <img src="/images/flower2.png" class="hidden md:block absolute top-11 right-0 w-[100px]" alt="mandala" />
+    </section>
+
+
+    <!-- Top Rated -->
+    <section class="py-5 md:py-12 relative overflow-hidden" x-data="bestSellers">
+        <!-- Main Container -->
+        <div class="px-5 sm:px-10 md:px-20 lg:px-40 relative">
+            <!-- Title + See All -->
+            <div class="flex justify-center items-center mb-3 md:mb-6 relative">
+                <img src="/images/elephant-left.png"
+                    class=" md:block absolute left-0 md:left-20 top-0 w-[100px] md:w-[170px]" alt="elephant" />
+                <h2 class="text-[20px] md:text-[30px] mt-5 font-Borniarte text-brand-pink text-center">Top Rated</h2>
+                <img src="/images/elephant-right.png"
+                    class=" md:block absolute right-0 md:right-20 top-0 w-[100px] md:w-[170px]" alt="elephant" />
+            </div>
+
+            <!-- See All Link -->
+            <div class="flex justify-end w-full mb-2">
+                <a href="#" class="text-brand-pink text-base sm:text-lg md:text-xl me-2 font-Borniarte hover:underline">
+                    See All
+                </a>
+            </div>
+
+            <div x-data="quickViewHandler()">
+                <!-- Product Grid -->
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-6 sm:gap-8 md:gap-10 lg:gap-12">
+                    <template x-for="item in products" :key="item.image">
+                        <div class="relative overflow-hidden rounded-xl shadow-lg group">
+                            <!-- Product Image -->
+                            <img :src="item.image" :alt="item.name"
+                                class="w-full md:h-[220px] h-[200px] sm:h-[250px] object-cover" />
+
+                            <!-- Overlay -->
+                            <div
+                                class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-700 flex flex-col justify-center items-center text-center px-4 z-10">
+
+                                <!-- Product Name -->
+                                <h4 class="text-brand-yellow text-xl md:text-2xl sm:text-3xl font-Borniarte mb-3"
+                                    x-text="item.name"></h4>
+
+                                <!-- Price -->
+                                <p class="text-white text-lg md:text-xl sm:text-2xl font-Borniarte mb-5">
+                                    ₹ <span x-text="item.price"></span>
+                                    <span class="text-base sm:text-xl font-Borniarte">per 500g</span>
+                                </p>
+
+                                <!-- Action Icons -->
+                                <div class="flex gap-4 text-white text-xl sm:text-2xl mb-5">
+                                    <!-- Wishlist -->
+                                    <div class="relative">
+                                        <i class="fa-regular fa-heart cursor-pointer peer"></i>
+                                        <div
+                                            class="absolute -top-8 left-1/2 -translate-x-1/2 bg-black text-white text-xs px-2 py-1 rounded-lg w-[100px] opacity-0 peer-hover:opacity-100 transition duration-300 pointer-events-none">
+                                            Add to wishlist
+                                        </div>
+                                    </div>
+
+                                    <!-- More Details -->
+                                    <a href="details.html">
+                                        <div class="relative">
+                                            <i class="fa-solid fa-ellipsis cursor-pointer peer"></i>
+                                            <div
+                                                class="absolute -top-8 left-1/2 -translate-x-1/2 bg-black text-white text-xs px-2 py-1 rounded-lg w-[100px] opacity-0 peer-hover:opacity-100 transition duration-300 pointer-events-none">
+                                                More details
+                                            </div>
+                                        </div>
+                                    </a>
+
+                                    <!-- Quick View -->
+                                    <div class="relative">
+                                        <i class="fa-solid fa-expand cursor-pointer peer"
+                                            @click="openQuickView(item)"></i>
+                                        <div
+                                            class="absolute -top-8 left-1/2 -translate-x-1/2 bg-black text-white text-xs px-2 py-1 rounded-lg w-[100px] opacity-0 peer-hover:opacity-100 transition duration-300 pointer-events-none">
+                                            Quick view
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Decorative Flower -->
+                                <img src="/images/flower.png" alt="flourish" class="w-34 md:w-38 sm:w-28 mt-1" />
+                            </div>
+                        </div>
+                    </template>
+                </div>
+
+                <!-- Quick View Modal -->
+                <div x-show="showQuickView" x-cloak
+                    class="fixed inset-0 bg-black/60 z-50 flex items-center justify-center">
+                    <div class="bg-[#fdf2e9] rounded-xl w-[95%] md:w-[800px] p-6 relative shadow-xl">
+                        <button @click="showQuickView = false"
+                            class="absolute top-3 right-4 text-red-500 text-xl hover:text-red-700">
+                            <i class="fas fa-times"></i>
+                        </button>
+                        <div class="flex flex-col md:flex-row gap-6">
+                            <div>
+                                <img :src="quickViewData.image" alt="" class="w-full h-64 object-cover rounded-lg" />
+                                <div class="mt-5 flex md:gap-4 gap-5 justify-start">
+                                    <template x-for="n in 3">
+                                        <img :src="quickViewData.image"
+                                            class="w-24 md:w-28 md:h-22 object-cover rounded-lg border border-gray-300" />
+                                    </template>
+                                </div>
+                            </div>
+                            <div class="md:w-1/2">
+                                <h2 class="text-xl md:text-2xl font-bold mb-2 md:mb-5" x-text="quickViewData.name"></h2>
+                                <p class="text-lg text-gray-800 font-semibold border-b pb-2 mb-2 md:pb-5 md:mb-5">
+                                    ₹899.00</p>
+                                <p class="text-sm text-gray-600 mb-4 md:mb-8">
+                                    A delightful mix of classic Telugu sweets like Ariselu, Kaju Kathli, Putharekulu,
+                                    and Boondi Laddu. Perfect for festive family getting.
+                                </p>
+                                <div class="flex items-center mb-2 md:mb-4">
+                                    <label class="border-b border-black mr-2 font-semibold">Weight:</label>
+                                    <button class="bg-black text-white px-4 py-2 ms-10">1kg</button>
+                                </div>
+
+                                <!-- Quantity Selector -->
+                                <div class="md:mt-8 mt-3 flex flex-wrap gap-2 md:gap-4 items-center">
+                                    <div class="flex border border-black w-fit h-[60px]">
+                                        <div
+                                            class="flex items-center justify-center w-[50px] border-r border-black text-lg font-semibold">
+                                            1</div>
+                                        <div class="flex flex-col divide-y divide-black">
+                                            <button
+                                                class="w-[40px] h-[30px] flex items-center justify-center text-xl font-semibold hover:bg-gray-200">+</button>
+                                            <button
+                                                class="w-[40px] h-[30px] flex items-center justify-center text-xl font-semibold hover:bg-gray-200">−</button>
+                                        </div>
+                                    </div>
+                                    <button @click="showAddToCartPopup = true"
+                                        class="bg-[#FAB537] px-6 py-4 font-Quling text-brand-pink hover:bg-[#f6ad36] transition-all">
+                                        ADD TO CART
+                                    </button>
+                                    <a href="details.html">
+                                        <button
+                                            class="px-4 py-2 rounded-md font-Quling border border-black transition-all">View</button>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Add to Cart Popup -->
+                <div x-show="showAddToCartPopup" x-cloak x-transition:enter="transition ease-out duration-300"
+                    x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100"
+                    x-transition:leave="transition ease-in duration-200"
+                    x-transition:leave-start="opacity-100 scale-100" x-transition:leave-end="opacity-0 scale-95"
+                    class="fixed bottom-5 right-5 z-[60]">
+                    <div class="bg-[#fdf2e9] rounded-2xl px-6 py-5 w-[300px] text-center relative shadow-lg">
+                        <button @click="showAddToCartPopup = false" class="absolute top-3 right-4 text-red-500 text-lg">
+                            <i class="fas fa-times"></i>
+                        </button>
+                        <img :src="quickViewData?.image" alt="item image"
+                            class="w-full h-40 object-cover rounded-md mb-4" />
+                        <p class="text-lg font-Borniarte mb-4">Added to cart</p>
+                        <a href="cart-cart.html"
+                            class="inline-block bg-[#FAB537] text-brand-pink font-Borniarte px-4 py-2 rounded hover:bg-[#f6ad36] transition">
+                            View Cart
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Mandala Corners -->
+        <img src="/images/flower1.png" class="hidden md:block absolute bottom-0 left-0 w-[100px]" alt="mandala" />
+        <img src="/images/flower2.png" class="hidden md:block absolute top-11 right-0 w-[100px]" alt="mandala" />
+    </section>
+
+
+    <!-- Combo Offers -->
+    <section
+        class="relative py-8 md:py-24 bg-[#E40F71] text-white bg-no-repeat bg-contain bg-center bg-[url('/images/gift-decor.png')] md:w-full md:h-[700px] h-[200px] w-full">
+        <!-- Content Wrapper -->
+        <div class="relative z-10 w-2xl md:max-w-6xl mx-auto px-6 text-center">
+            <h2 class="text-lg md:text-2xl md:mt-10 mt-0 md:text-3xl font-Borniarte mb-2 md:mb-10">
+                Festive & Corporate gifting combos
+            </h2>
+
+            <div class="grid grid-cols-2 md:grid-cols-2 px-14 md:px-10 gap-10 md:gap-40">
+                <!-- Card 1 -->
+                <div class="overflow-hidden">
+                    <img src="/images/combo1.png" alt="Gift for occasions"
+                        class="md:w-full md:h-68 w-[150px] rounded-xl object-cover" />
+                    <div class="p-2 text-start font-Typhone">
+                        <p class="text-xs md:text-2xl w-[500px] text-white">Gift for occasions</p>
+                        <a href="shop.html" class="text-brand-yellow md:text-lg text-[10px] inline-block">shop now →</a>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="overflow-hidden">
+                    <img src="/images/combo2.png" alt="Gift for corporate"
+                        class="md:w-full md:h-68 w-[150px] rounded-xl object-cover" />
+                    <div class="p-2 text-start font-Typhone">
+                        <p class="text-xs md:text-2xl w-[500px] text-white">Gift for occasions</p>
+                        <a href="shop.html" class="text-brand-yellow md:text-lg text-xs inline-block">shop now →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- News Articles -->
+    <section class="py-10 md:py-20 sm:py-24 bg-brand-peach relative overflow-hidden">
+        <!-- Top Left Decoration -->
+        <div class="absolute top-0 left-0 p-2">
+            <img src="/images/news-decor-top-left.png" class="w-20 md:w-48" alt="">
+        </div>
+
+        <!-- Bottom Right Decoration -->
+        <div class="absolute bottom-0 right-0 p-2">
+            <img src="/images/news-decor-bottom-right.png" class="w-20 md:w-48" alt="">
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-20">
+            <div class="flex justify-between items-center mb-2 sm:mb-5">
+                <h2 class="text-xl sm:text-2xl md:text-3xl text-brand-pink font-Borniarte text-center w-full">
+                    Our News Articles
+                </h2>
+            </div>
+
+            <div class="flex justify-end w-full mb-4 sm:mb-6">
+                <a href="article.html"
+                    class="text-brand-pink text-base sm:text-lg md:text-xl me-2 font-Borniarte hover:underline">See
+                    All</a>
+            </div>
+
+            <div
+                class="pb-14 grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-8 sm:gap-10 md:gap-12">
+                <!-- Card Template -->
+                <a href="article.html">
+                    <div class="overflow-hidden rounded-2xl">
+                        <div class="relative group font-Borniarte rounded-2xl overflow-hidden">
+                            <img src="/images/snack9.jpg"
+                                class="w-full h-[240px] sm:h-[300px] md:h-[320px] lg:h-[350px] object-cover transition-transform duration-300 group-hover:scale-110"
+                                alt="">
+                            <div
+                                class="absolute top-3 left-3 bg-white bg-opacity-20 text-white text-center p-2 sm:p-3 text-xs rounded-lg">
+                                <p class="leading-tight">
+                                    <span class="block text-[14px] sm:text-[16px]">23</span>
+                                    <span class="block text-[14px] sm:text-[16px]">MAR</span>
+                                </p>
+                            </div>
+                            <div
+                                class="absolute bottom-0 left-0 h-[70px] sm:h-[80px] w-full bg-gradient-to-t from-black/80 to-transparent p-2 sm:p-3">
+                                <p class="text-white text-[14px] sm:text-[18px]">Our food items which help us to loose
+                                    weight</p>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Duplicate the above card for each article (snack3, snack4, snack5) -->
+                <a href="article.html">
+                    <div class="overflow-hidden rounded-2xl">
+                        <div class="relative group font-Borniarte rounded-2xl overflow-hidden">
+                            <img src="/images/snack3.jpg"
+                                class="w-full h-[240px] sm:h-[300px] md:h-[320px] lg:h-[350px] object-cover transition-transform duration-300 group-hover:scale-110"
+                                alt="">
+                            <div
+                                class="absolute top-3 left-3 bg-white bg-opacity-20 text-white text-center p-2 sm:p-3 text-xs rounded-lg">
+                                <p class="leading-tight">
+                                    <span class="block text-[14px] sm:text-[16px]">23</span>
+                                    <span class="block text-[14px] sm:text-[16px]">MAR</span>
+                                </p>
+                            </div>
+                            <div
+                                class="absolute bottom-0 left-0 h-[70px] sm:h-[80px] w-full bg-gradient-to-t from-black/80 to-transparent p-2 sm:p-3">
+                                <p class="text-white text-[14px] sm:text-[18px]">Our food items which help us to loose
+                                    weight</p>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="article.html">
+                    <div class="overflow-hidden rounded-2xl">
+                        <div class="relative group font-Borniarte rounded-2xl overflow-hidden">
+                            <img src="/images/snack4.jpg"
+                                class="w-full h-[240px] sm:h-[300px] md:h-[320px] lg:h-[350px] object-cover transition-transform duration-300 group-hover:scale-110"
+                                alt="">
+                            <div
+                                class="absolute top-3 left-3 bg-white bg-opacity-20 text-white text-center p-2 sm:p-3 text-xs rounded-lg">
+                                <p class="leading-tight">
+                                    <span class="block text-[14px] sm:text-[16px]">23</span>
+                                    <span class="block text-[14px] sm:text-[16px]">MAR</span>
+                                </p>
+                            </div>
+                            <div
+                                class="absolute bottom-0 left-0 h-[70px] sm:h-[80px] w-full bg-gradient-to-t from-black/80 to-transparent p-2 sm:p-3">
+                                <p class="text-white text-[14px] sm:text-[18px]">Our food items which help us to loose
+                                    weight</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </a>
+
+                <a href="article.html">
+                    <div class="overflow-hidden rounded-2xl">
+                        <div class="relative group font-Borniarte rounded-2xl overflow-hidden">
+                            <img src="/images/snack5.jpg"
+                                class="w-full h-[240px] sm:h-[300px] md:h-[320px] lg:h-[350px] object-cover transition-transform duration-300 group-hover:scale-110"
+                                alt="">
+                            <div
+                                class="absolute top-3 left-3 bg-white bg-opacity-20 text-white text-center p-2 sm:p-3 text-xs rounded-lg">
+                                <p class="leading-tight">
+                                    <span class="block text-[14px] sm:text-[16px]">23</span>
+                                    <span class="block text-[14px] sm:text-[16px]">MAR</span>
+                                </p>
+                            </div>
+                            <div
+                                class="absolute bottom-0 left-0 h-[70px] sm:h-[80px] w-full bg-gradient-to-t from-black/80 to-transparent p-2 sm:p-3">
+                                <p class="text-white text-[14px] sm:text-[18px]">Our food items which help us to loose
+                                    weight</p>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <div id="footer"></div>
+
+</body>
+
+</html>

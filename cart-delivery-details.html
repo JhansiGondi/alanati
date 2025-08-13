@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Delivery Details – Alanati Pindivantalu</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- fonts -->
+  <style>
+    @font-face {
+      font-family: 'Borniarte';
+      src: url('/fonts/borniarte-Font/Borniarte.woff2') format('woff2'),
+        url('/fonts/borniarte-Font/Borniarte.otf') format('truetype');
+    }
+
+    @font-face {
+      font-family: 'Quling';
+      src: url('/fonts/quling-font/Quling.woff2') format('woff2'),
+        url('/fonts/quling-font/Quling.ttf') format('truetype');
+    }
+
+    @font-face {
+      font-family: 'Typhone';
+      src: url('/fonts/typhone-5037868/Typhone.woff2') format('woff2'),
+        url('/fonts/typhone-5037868/Typhone.otf') format('truetype'),
+        url('/fonts/typhone-5037868/Typhone.ttf') format('truetype'),
+    }
+
+    @font-face {
+      font-family: 'Quentin';
+      src: url('/fonts/quentin_2/Quentin.woff2') format('woff2'),
+        url('/fonts/quentin_2/Quentin.otf') format('truetype');
+    }
+  </style>
+
+  <!-- colors and fonts -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'brand-peach': '#FFF6DE',
+            'brand-pink': '#E40F72',
+            'brand-yellow': '#FAB537'
+          },
+          fontFamily: {
+            'Borniarte': ['"Borniarte"'],
+            'Quling': ['"Quling"'],
+            'Typhone': ['"Typhone"'],
+          }
+
+        }
+      }
+    }
+  </script>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <!-- Example (update with your actual font URL) -->
+  <link href="https://fonts.googleapis.com/css2?family=Borniarte&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Quling&display=swap" rel="stylesheet">
+
+  <script src="/include.js" defer></script>
+
+  <script>
+    function showButton(selectedId) {
+      // Hide all buttons first
+      for (let i = 1; i <= 4; i++) {
+        document.getElementById(`deliverBtn${i}`).classList.add('hidden');
+      }
+      // Show the selected one
+      document.getElementById(`deliverBtn${selectedId}`).classList.remove('hidden');
+    }
+  </script>
+
+  <script>
+    function toggleAddressModal(show) {
+      const modal = document.getElementById("addressModal");
+      modal.classList.toggle("hidden", !show);
+    }
+  </script>
+
+
+</head>
+
+<body class="bg-brand-peach">
+
+  <!-- Navbar -->
+  <div id="header"></div>
+
+
+  <section class="relative">
+    <!-- Top Left Decoration -->
+    <div class="absolute top-0 left-0 z-10 p-2">
+      <img src="/images/news-decor-top-left.png" class="w-14 md:w-40 lg:w-40" alt="">
+    </div>
+
+    <!-- Bottom Right Decoration -->
+    <div class="absolute bottom-0 right-0 z-10 p-2">
+      <img src="/images/news-decor-bottom-right.png" class="w-14 md:w-40 lg:w-40" alt="">
+    </div>
+    <div class="min-h-screen py-8 pb-20  text-[#2b2b2b]">
+
+
+      <!-- Steps -->
+      <div class="flex justify-center items-center space-x-6 md:space-x-10 lg:space-x-16 mb-6 flex-wrap">
+        <!-- Step 1 -->
+        <div class="flex flex-col items-center mb-2">
+          <div
+            class="w-7 h-7 md:w-10 md:h-10 bg-[#707070] text-white rounded-full flex items-center justify-center text-xl">
+            <a href="cart-cart.html"><i class="fa fa-cart-shopping md:text-[18px] text-[14px]"></i></a>
+          </div>
+          <span class="text-md font-Borniarte text-[#707070] mt-1">Cart</span>
+        </div>
+        <img src="/images/hr-line.png" alt="" class="sm:block w-10 md:w-28" />
+        <div class="flex flex-col items-center mb-2">
+
+          <div
+            class="w-7 h-7 md:w-10 md:h-10 bg-black text-white rounded-full flex items-center justify-center text-xl">
+            <a href="cart-delivery-details.html"><i class="fa-solid fa-location-dot md:text-[18px] text-[14px]"></i></a>
+          </div>
+          <span class="text-md font-Borniarte mt-1 font-bold">Delivery Details</span>
+
+        </div>
+        <img src="/images/hr-line.png" alt="" class="sm:block w-10 md:w-28" />
+        <div class="flex flex-col items-center mb-2">
+          <div
+            class="w-7 h-7 md:w-10 md:h-10 bg-[#707070] text-white rounded-full flex items-center justify-center text-xl">
+            <a href="cart-payment.html"><i class="fas fa-money-check md:text-[18px] text-[14px]"></i></a>
+          </div>
+          <span class="text-md font-Borniarte text-[#707070] mt-1">Payment</span>
+        </div>
+      </div>
+
+      <section class="max-w-7xl mx-auto px-6 py- grid grid-cols-1 lg:grid-cols-3 gap-8 min-h-screen">
+        <!-- Left: Delivery Address -->
+        <div class="lg:col-span-2 space-y-3">
+          <h2 class="text-lg font-Quling">Select Delivery Address</h2>
+
+          <!-- Address Cards -->
+          <div class="space-y-4">
+
+            <!-- Address 1 -->
+            <div class="border border-[#FFCC3D]/50 p-4 rounded-lg flex gap-4 items-start">
+              <input type="radio" name="address" class="mt-2 accent-[#e10076]" onclick="showButton(1)" checked />
+              <div>
+                <p class="font-Borniarte text-lg">Nihith, 7032*****5</p>
+                <p class="text-md text-gray-700 font-Typhone leading-snug">2nd Floor, SS Plaza, Plot No. 12A, Greenland
+                  Colony, Madhava Reddy Colony, Gachibowli, Hyderabad, Telangana 500032</p>
+                <button id="deliverBtn1"
+                  class="font-Borniarte mt-4 text-brand-pink border border-brand-pink px-4 py-1 rounded text-md hover:bg-brand-pink hover:text-white ">Deliver
+                  Here</button>
+              </div>
+            </div>
+
+            <!-- Address 2 -->
+            <div class="border border-[#FFCC3D]/50 p-4 rounded-lg flex gap-4 items-start">
+              <input type="radio" name="address" class="mt-2 accent-[#e10076]" onclick="showButton(2)" />
+              <div>
+                <p class="font-Borniarte text-lg">Nihith, 7032*****5</p>
+                <p class="text-md text-gray-700 font-Typhone leading-snug">2nd Floor, SS Plaza, Plot No. 12A, Greenland
+                  Colony, Madhava Reddy Colony, Gachibowli, Hyderabad, Telangana 500032</p>
+                <button id="deliverBtn2"
+                  class="font-Borniarte mt-4 text-brand-pink border border-brand-pink px-4 py-1 rounded text-md hover:bg-brand-pink hover:text-white hidden">Deliver
+                  Here</button>
+              </div>
+            </div>
+
+            <!-- Address 3 -->
+            <div class="border border-[#FFCC3D]/50 p-4 rounded-lg flex gap-4 items-start">
+              <input type="radio" name="address" class="mt-2 accent-[#e10076]" onclick="showButton(3)" />
+              <div>
+                <p class="font-Borniarte text-lg">Nihith, 7032*****5</p>
+                <p class="text-md text-gray-700 font-Typhone leading-snug">2nd Floor, SS Plaza, Plot No. 12A, Greenland
+                  Colony, Madhava Reddy Colony, Gachibowli, Hyderabad, Telangana 500032</p>
+                <button id="deliverBtn3"
+                  class="font-Borniarte mt-4 text-brand-pink border border-brand-pink px-4 py-1 rounded text-md hover:bg-brand-pink hover:text-white hidden">Deliver
+                  Here</button>
+              </div>
+            </div>
+
+            <!-- Address 4 -->
+            <div class="border border-[#FFCC3D]/50 p-4 rounded-lg flex gap-4 items-start">
+              <input type="radio" name="address" class="mt-2 accent-[#e10076]" onclick="showButton(4)" />
+              <div>
+                <p class="font-Borniarte text-lg">Nihith, 7032*****5</p>
+                <p class="text-md text-gray-700 font-Typhone leading-snug">2nd Floor, SS Plaza, Plot No. 12A, Greenland
+                  Colony, Madhava Reddy Colony, Gachibowli, Hyderabad, Telangana 500032</p>
+                <button id="deliverBtn4"
+                  class="font-Borniarte mt-4 text-brand-pink border border-brand-pink px-4 py-1 rounded text-md hover:bg-brand-pink hover:text-white hidden">Deliver
+                  Here</button>
+              </div>
+            </div>
+
+            <!-- Add New Address Button -->
+            <button onclick="toggleAddressModal(true)"
+              class="flex items-center gap-2 border border-black hover:border-none px-4 py-2 rounded-lg font-medium hover:bg-brand-pink hover:text-white">
+              <span class="text-lg font-Borniarte">＋</span> Add New Address
+            </button>
+
+
+            <!-- Back Button -->
+            <a href="cart-cart.html"> <button
+                class="mt-5 flex items-center gap-2 border border-black px-4 py-2 rounded-lg font-Borniarte hover:bg-gray-100">
+                ← Back
+              </button></a>
+          </div>
+        </div>
+
+        <!-- Right: Order Summary -->
+        <aside class="border border-[#FFCC3D]/50 mt-10 p-6 rounded-lg h-fit text-sm">
+          <h3 class="text-lg font-Quling mb-4">Order Summery</h3>
+
+          <!-- Product List -->
+          <div class="space-y-3">
+            <div class="flex gap-3 items-center">
+              <img src="/images/snack1.jpg" class="w-20 h-20 rounded-2xl object-cover" />
+              <div>
+                <p class="text-lg font-Quling">Pappu Chekkalu</p>
+                <p class="text-lg font-Borniarte">1 × <span class="text-[#CC6422]">₹200.00</span></p>
+              </div>
+            </div>
+            <div class="flex gap-3 items-center">
+              <img src="/images/snack2.jpg" class="w-20 h-20 rounded-2xl object-cover" />
+              <div>
+                <p class="text-lg font-Quling">Premium Dry Fruit Sweet Combo</p>
+                <p class="text-lg font-Borniarte">1 × <span class="text-[#CC6422]">₹1000.00</span></p>
+              </div>
+            </div>
+            <div class="flex gap-3 items-center">
+              <img src="/images/snack3.jpg" class="w-20 h-20 rounded-2xl object-cover" />
+              <div>
+                <p class="text-lg font-Quling">Boondi Mixture</p>
+                <p class="text-lg font-Borniarte">1 × <span class="text-[#CC6422]">₹200.00</span></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Price Summary -->
+          <div class="mt-6 space-y-2">
+            <div class="font-Borniarte text-lg flex justify-between"><span class="text-gray-600">Sub-total</span><span
+                class="text-gray-600">₹1400.00</span></div>
+            <div class="font-Borniarte text-lg flex justify-between"><span class="text-gray-600">Shipping</span><span
+                class="text-gray-600">₹80</span></div>
+            <div class="font-Borniarte text-lg flex justify-between"><span class="text-gray-600">Tax</span><span
+                class="text-gray-600">₹252</span></div>
+            <div class="font-Borniarte text-lg flex justify-between pt-2 border-t  w-100 text-black font-Quling">
+              <span class="font-Quling">Total</span><span class="font-Quling">₹1652.00</span>
+            </div>
+          </div>
+
+          <!-- Continue Button -->
+          <button
+            class="mt-6 text-lg w-full bg-brand-pink text-white py-2 rounded hover:bg-[#c60066] flex items-center justify-center gap-2 font-Borniarte">
+            Continue →
+          </button>
+        </aside>
+      </section>
+
+<!-- Add New Address Modal -->
+<div id="addressModal" class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center hidden">
+  <div class="bg-[#fff7e9] w-full max-w-4xl mx-4 md:mx-auto p-3 md:p-8 rounded-xl relative shadow-xl border border-[#fcd48d]">
+
+    <!-- Close Button -->
+    <button onclick="toggleAddressModal(false)"
+      class="absolute top-3 right-4 text-2xl text-gray-700 hover:text-black">
+      &times;
+    </button>
+
+    <!-- Title with elephants -->
+    <div class="flex justify-center items-center gap-4 md:gap-6 md:mb-6 mb-2">
+      <img src="/images/elephant-left.png" class="w-16 h-10" alt="">
+      <h2 class="text-lg md:text-2xl font-Borniarte text-brand-pink">Add New Address</h2>
+      <img src="/images/elephant-right.png" class="w-16 h-10" alt="">
+    </div>
+
+    <!-- Form Fields -->
+    <form class="md:space-y-5 space-y-1 font-Borniarte">
+      <!-- Name -->
+      <div>
+        <label class="block mb-1 text-md">User name</label>
+        <div class="grid grid-cols-2 md:grid-cols-2 gap-2 md:gap-4">
+          <input type="text" placeholder="First name"
+            class="border border-yellow-400 bg-transparent px-4 py-2 rounded-md w-full" required>
+          <input type="text" placeholder="Last name"
+            class="border border-yellow-400 bg-transparent px-4 py-2 rounded-md w-full" required>
+        </div>
+      </div>
+
+      <!-- Address -->
+      <div>
+        <label class="block mb-1 text-md">Address</label>
+        <input type="text" placeholder=""
+          class="w-full border border-yellow-400 bg-transparent px-4 py-2 rounded-md" required>
+      </div>
+
+      <!-- Country / Region -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-4">
+        <div>
+          <label class="block mb-1 text-md">Country</label>
+          <select class="w-full border border-yellow-400 bg-transparent px-4 py-2 rounded-md">
+            <option>Select...</option>
+          </select>
+        </div>
+        <div>
+          <label class="block mb-1 text-md">Region/State</label>
+          <select class="w-full border border-yellow-400 bg-transparent px-4 py-2 rounded-md">
+            <option>Select...</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- City / Zip -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-4">
+        <div>
+          <label class="block mb-1 text-md">City</label>
+          <select class="w-full border border-yellow-400 bg-transparent px-4 py-2 rounded-md">
+            <option>Select...</option>
+          </select>
+        </div>
+        <div>
+          <label class="block mb-1 text-md">Zip Code</label>
+          <input type="text" placeholder=""
+            class="w-full border border-yellow-400 bg-transparent px-4 py-2 rounded-md">
+        </div>
+      </div>
+
+      <!-- Email / Phone -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-4">
+        <div>
+          <label class="block mb-1 text-md">Email</label>
+          <input type="email" placeholder=""
+            class="w-full border border-yellow-400 bg-transparent px-4 py-2 rounded-md">
+        </div>
+        <div>
+          <label class="block mb-1 text-md">Phone Number</label>
+          <input type="text" placeholder=""
+            class="w-full border border-yellow-400 bg-transparent px-4 py-2 rounded-md">
+        </div>
+      </div>
+
+      <!-- Checkbox -->
+      <div class="flex items-center gap-2">
+        <input type="checkbox" id="shipAddress" class="accent-yellow-500">
+        <label for="shipAddress" class="text-sm">Ship into this address</label>
+      </div>
+
+      <!-- Buttons -->
+      <div class="flex justify-end gap-2 md:gap-4 pt-2">
+        <button type="button" onclick="toggleAddressModal(false)"
+          class="bg-white border border-black px-6 py-2 rounded-md font-semibold hover:bg-gray-100">Cancel</button>
+        <button type="submit"
+          class="bg-[#e10076] text-white px-6 py-2 rounded-md font-semibold hover:bg-[#c90068]">Save</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+
+    </div>
+
+  </section>
+  <!-- Footer -->
+  <div id="footer"></div>
+
+</body>
+
+</html>

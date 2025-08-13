@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Order Details – Alanati Pindivantalu</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- fonts -->
+    <style>
+        @font-face {
+            font-family: 'Borniarte';
+            src: url('/fonts/borniarte-Font/Borniarte.woff2') format('woff2'),
+                url('/fonts/borniarte-Font/Borniarte.otf') format('truetype');
+        }
+
+        @font-face {
+            font-family: 'Quling';
+            src: url('/fonts/quling-font/Quling.woff2') format('woff2'),
+                url('/fonts/quling-font/Quling.ttf') format('truetype');
+        }
+
+        @font-face {
+            font-family: 'Typhone';
+            src: url('/fonts/typhone-5037868/Typhone.woff2') format('woff2'),
+                url('/fonts/typhone-5037868/Typhone.otf') format('truetype'),
+                url('/fonts/typhone-5037868/Typhone.ttf') format('truetype'),
+        }
+
+        @font-face {
+            font-family: 'Quentin';
+            src: url('/fonts/quentin_2/Quentin.woff2') format('woff2'),
+                url('/fonts/quentin_2/Quentin.otf') format('truetype');
+        }
+    </style>
+
+    <!-- colors and fonts -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-peach': '#FFF6DE',
+                        'brand-pink': '#E40F72',
+                        'brand-yellow': '#FAB537'
+                    },
+                    fontFamily: {
+                        'Borniarte': ['"Borniarte"'],
+                        'Quling': ['"Quling"'],
+                        'Typhone': ['"Typhone"'],
+                        'Quentin': ['"Quentin"']
+                    }
+
+                }
+            }
+        }
+    </script>
+
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+    <!-- Example (update with your actual font URL) -->
+    <link href="https://fonts.googleapis.com/css2?family=Borniarte&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Quling&display=swap" rel="stylesheet">
+
+    <script src="/include.js" defer></script>
+
+
+</head>
+
+<body class="bg-brand-peach">
+
+    <!-- Header (reuse your navbar here) -->
+
+    <div id="header"></div>
+
+    <!-- Main Content -->
+    <main class="relative md:flex pb-10 px-5 py-5 md:px-40 md:py-20 md:gap-10">
+
+        <!-- Top Left Decoration -->
+        <div class="absolute top-0 left-0 z-10 p-2">
+            <img src="/images/news-decor-top-left.png" class="w-14 md:w-40 lg:w-40" alt="">
+        </div>
+
+        <!-- Bottom Right Decoration -->
+        <div class="absolute bottom-0 right-0 z-10 p-2">
+            <img src="/images/news-decor-bottom-right.png" class="w-14 md:w-40 lg:w-40" alt="">
+        </div>
+
+        <!-- Desktop Sidebar (hidden on mobile) -->
+        <aside
+            class="hidden md:block w-64 h-fit shadow-md font-Borniarte text-[#717171] rounded-lg py-0 space-y-2 border">
+            <div class="px-6 text-gray-600"></div>
+
+            <a href="profile.html" class="flex items-center gap-3 px-6 py-2 hover:text-pink-600">
+                <i class="fas fa-store"></i> My Account
+            </a>
+            <a href="order-history.html" class="flex items-center gap-3 px-6 py-2 bg-pink-600 text-white font-Borniarte">
+                <i class="fas fa-box"></i> Order History
+            </a>
+            <a href="cart-cart.html" class="flex items-center gap-3 px-6 py-2 hover:text-pink-600">
+                <i class="fas fa-shopping-cart"></i> Shopping Cart
+            </a>
+            <a href="wishlist.html" class="flex items-center gap-3 px-6 py-2 hover:text-pink-600">
+                <i class="fas fa-heart"></i> Wishlist
+            </a>
+            <a href="settings.html" class="flex items-center gap-3 px-6 py-2 hover:text-pink-600">
+                <i class="fas fa-cog"></i> Setting
+            </a>
+            <a href="#" class="flex items-center gap-3 px-6 py-2 hover:text-pink-600">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+        </aside>
+
+        <!-- Mobile Sidebar Slider (visible only on small screens) -->
+        <div class="block md:hidden overflow-x-auto scroll-smooth whitespace-nowrap mb-5 px-4 py-3">
+            <div class="flex gap-3 w-max text-sm font-Borniarte text-[#717171]">
+                <a href="profile.html" class="flex items-center gap-2 px-4 py-2 rounded-md bg-[#FFF2D2] hover:text-pink-600">
+                    <i class="fas fa-store"></i> My Account
+                </a>
+                <a href="order-history.html" class="flex items-center gap-2 px-4 py-2 rounded-md bg-pink-600 text-white">
+                    <i class="fas fa-box"></i>Order History
+                </a>
+
+                <a href="cart-cart.html" class="flex items-center gap-2 px-4 py-2 rounded-md bg-[#FFF2D2] hover:text-pink-600">
+                    <i class="fas fa-shopping-cart"></i> Shopping Cart
+                </a>
+                <a href="wishlist.html" class="flex items-center gap-2 px-4 py-2 rounded-md bg-[#FFF2D2] hover:text-pink-600">
+                    <i class="fas fa-heart"></i> Wishlist
+                </a>
+                <a href="settings.html" class="flex items-center gap-2 px-4 py-2 rounded-md bg-[#FFF2D2] hover:text-pink-600">
+                    <i class="fas fa-cog"></i> Setting
+                </a>
+                <a href="#" class="flex items-center gap-2 px-4 py-2 rounded-md bg-[#FFF2D2] hover:text-pink-600">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </div>
+        </div>
+
+
+        <!-- Order Details Section -->
+        <section class="md:flex-1 border border-black rounded-md space-y-6">
+
+            <h2 class="font-Borniarte border-b border-black p-5">Order Details</h2>
+            <!-- Order Header -->
+            <div
+                class="m-5 p-5 border-4 border-[#f9ecae]/20 flex flex-col md:flex-row md:justify-between md:items-start gap-3">
+                <div class="font-Typhone">
+                    <h2 class="text-lg font-medium text-[#1a1a1a]">#71667167</h2>
+                    <p class="text-sm text-[#6b6b6b] mt-1">4 Products • Order Placed on 20 April, 2025 at 10:30 AM</p>
+                </div>
+                <div class="text-left md:text-right font-Quling text-xl text-black">₹2000.00</div>
+            </div>
+
+            <!-- Progress Tracker -->
+            <div class="p-3 overflow-x-auto">
+                <p class="text-sm font-Typhone text-[#555] whitespace-nowrap">Order expected arrival <strong>20 April,
+                        2025</strong></p>
+
+                <div class="font-Typhone flex items-center mt-4 gap-3 min-w-[700px]">
+                    <!-- Step 1 -->
+                    <div class="flex flex-col items-center shrink-0 w-[full]">
+                        <div
+                            class="w-6 h-6 rounded-full bg-black text-white flex items-center justify-center text-sm font-bold">
+                            ✓</div>
+                        <div class="flex items-center gap-1 mt-2">
+                            <img src="/images/Notebook.png" class="w-5 h-5" alt="">
+                            <span class="text-xs sm:text-sm text-black font-medium">Order Placed</span>
+                        </div>
+                    </div>
+
+                    <!-- Line -->
+                    <div class="h-1 bg-black flex-1"></div>
+
+                    <!-- Step 2 -->
+                    <div class="flex flex-col items-center shrink-0 w-[full]">
+                        <div class="w-6 h-6 rounded-full bg-black"></div>
+                        <div class="flex items-center gap-1 mt-2">
+                            <img src="/images/Package.png" class="w-5 h-5" alt="">
+                            <span class="text-xs sm:text-sm text-black font-medium">Packaging</span>
+                        </div>
+                    </div>
+
+                    <!-- Line -->
+                    <div class="h-1 bg-[#ccc] flex-1"></div>
+
+                    <!-- Step 3 -->
+                    <div class="flex flex-col items-center shrink-0 w-[full]">
+                        <div class="w-6 h-6 rounded-full bg-white border border-black"></div>
+                        <div class="flex items-center gap-1 mt-2">
+                            <img src="/images/Truck.png" class="w-5 h-5" alt="">
+                            <span class="text-xs sm:text-sm text-gray-500 font-medium">Out for Delivery</span>
+                        </div>
+                    </div>
+
+                    <!-- Line -->
+                    <div class="h-1 bg-[#ccc] flex-1"></div>
+
+                    <!-- Step 4 -->
+                    <div class="flex flex-col items-center shrink-0 w-[full]">
+                        <div class="w-6 h-6 rounded-full bg-white border border-black"></div>
+                        <div class="flex items-center gap-1 mt-2">
+                            <img src="/images/Handshake.png" class="w-5 h-5" alt="">
+                            <span class="text-xs sm:text-sm text-gray-500 font-medium">Delivered</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Order Activity -->
+            <div class="border-t border-black p-7 pt-4">
+                <h3 class="font-Quling text-md text-black mb-4">Order Activity</h3>
+                <div class="space-y-4 text-md text-black">
+                    <div class="flex items-start gap-3">
+                        <div class="bg-green-100 text-green-600 p-2 rounded-md"><i class="fas fa-check-double"></i>
+                        </div>
+                        <div>
+                            <p class="font-Borniarte">Your order has been delivered. Thank you for shopping at Alanati
+                                DRY</p>
+                            <p class="text-xs font-Typhone text-gray-500 mt-1">20 April, 2025 at 10:30 AM</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <div class="bg-blue-100 text-blue-500 p-2 rounded-md"><i class="fas fa-user"></i></div>
+                        <div>
+                            <p class="font-Borniarte">Our delivery man Nihith has picked up your order for delivery.</p>
+                            <p class="text-xs font-Typhone text-gray-500 mt-1">20 April, 2025 at 10:30 AM</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <div class="bg-blue-100 text-blue-500 p-2 rounded-md"><i class="fas fa-location-dot"></i></div>
+                        <div>
+                            <p class="font-Borniarte">Your order has reached at nearby hub.</p>
+                            <p class="text-xs font-Typhone text-gray-500 mt-1">20 April, 2025 at 10:30 AM</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <div class="bg-blue-100 text-blue-500 p-2 rounded-md"><i class="fas fa-truck"></i></div>
+                        <div>
+                            <p class="font-Borniarte">Your order is on the way to nearby hub.</p>
+                            <p class="text-xs font-Typhone text-gray-500 mt-1">20 April, 2025 at 10:30 AM</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <div class="bg-green-100 text-green-600 p-2 rounded-md"><i class="fas fa-check"></i></div>
+                        <div>
+                            <p class="font-Borniarte">Your order is successfully verified.</p>
+                            <p class="text-xs font-Typhone text-gray-500 mt-1">20 April, 2025 at 10:30 AM</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <div class="bg-blue-100 text-blue-500 p-2 rounded-md"><i class="fas fa-info-circle"></i></div>
+                        <div>
+                            <p class="font-Borniarte">Your order has been confirmed.</p>
+                            <p class="text-xs font-Typhone text-gray-500 mt-1">20 April, 2025 at 10:30 AM</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Details -->
+            <div class="border-t border-black">
+                <h3 class="font-Quling text-md text-black border-black border-b p-4">Product (02)</h3>
+
+                <!-- Optional mobile scroll wrapper -->
+                <div class="overflow-x-auto">
+                    <div class="w-full min-w-[600px]">
+                        <!-- Header -->
+                        <div class="grid grid-cols-12 font-Quling border-b p-4 text-sm text-black">
+                            <div class="col-span-6">Products</div>
+                            <div class="col-span-2">Price</div>
+                            <div class="col-span-2">Quantity</div>
+                            <div class="col-span-2">Sub Total</div>
+                        </div>
+
+                        <!-- Product Row 1 -->
+                        <div class="grid grid-cols-12 text-sm py-3 p-3 font-Borniarte items-center border-b">
+                            <div class="col-span-6 flex items-center gap-3">
+                                <img src="/images/gift2.png" class="w-14 h-14 rounded" />
+                                <span>Premium Dry Fruit Sweet Combo</span>
+                            </div>
+                            <div class="col-span-2">₹1400.00</div>
+                            <div class="col-span-2">1</div>
+                            <div class="col-span-2">₹1400.00</div>
+                        </div>
+
+                        <!-- Product Row 2 -->
+                        <div class="grid grid-cols-12 text-sm py-3 p-3 font-Borniarte items-center">
+                            <div class="col-span-6 flex items-center gap-3">
+                                <img src="/images/gift2.png" class="w-14 h-14 rounded" />
+                                <span>Premium Dry Fruit Sweet Combo</span>
+                            </div>
+                            <div class="col-span-2">₹1400.00</div>
+                            <div class="col-span-2">1</div>
+                            <div class="col-span-2">₹1400.00</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- Addresses and Notes -->
+            <div
+                class="border-t font-Typhone border-black p-5 pt-4 grid grid-cols-1 md:grid-cols-3 gap-6 text-sm text-black">
+                <div class="md:pb-0 pb-5 md:border-none border-b border-black">
+                    <h4 class="font-Quling mb-3 md:mb-7 text-md">Billing Address</h4>
+                    <p>K Nihith</p>
+                    <p>Gachibowli, Hyderabad</p>
+                    <p><span class="font-semibold">Phone Number:</span> 91 7XXXXXXXX5</p>
+                    <p><span class="font-semibold">Email:</span> <span class="text-[#888]">nihith@gmail.com</span></p>
+                </div>
+                <div class="md:pb-0 pb-5 md:border-none border-b border-black">
+                    <h4 class="font-Quling mb-3 md:mb-7 text-md">Shipping Address</h4>
+                    <p>K Nihith</p>
+                    <p>Gachibowli, Hyderabad</p>
+                    <p><span class="font-semibold">Phone Number:</span> 91 7XXXXXXXX5</p>
+                    <p><span class="font-semibold">Email:</span> <span class="text-[#888]">nihith@gmail.com</span></p>
+                </div>
+                <div class="md:pb-0 pb-5 md:border-none border-b border-black">
+                    <h4 class="font-Quling mb-3 md:mb-7 text-md">Order Notes</h4>
+                    <p class="text-[#555] leading-relaxed">
+                        Please ensure the Premium Dry Fruit Sweet Combo is freshly packed and includes a traditional
+                        selection of sweets typically prepared for Alanati Pindivantalu. Kindly avoid any artificial
+                        preservatives or colors. If possible, include a handwritten festive note or label indicating it
+                        is for Alanati Pindivantalu celebrations. Timely delivery is appreciated.
+                    </p>
+                </div>
+            </div>
+
+
+
+        </section>
+
+
+    </main>
+
+    <!-- Footer (reuse your footer here) -->
+    <div id="footer"></div>
+
+</body>
+
+</html>

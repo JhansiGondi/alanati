@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Order History – Alanati Pindivantalu</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- fonts -->
+    <style>
+        @font-face {
+            font-family: 'Borniarte';
+            src: url('/fonts/borniarte-Font/Borniarte.woff2') format('woff2'),
+                url('/fonts/borniarte-Font/Borniarte.otf') format('truetype');
+        }
+
+        @font-face {
+            font-family: 'Quling';
+            src: url('/fonts/quling-font/Quling.woff2') format('woff2'),
+                url('/fonts/quling-font/Quling.ttf') format('truetype');
+        }
+
+        @font-face {
+            font-family: 'Typhone';
+            src: url('/fonts/typhone-5037868/Typhone.woff2') format('woff2'),
+                url('/fonts/typhone-5037868/Typhone.otf') format('truetype'),
+                url('/fonts/typhone-5037868/Typhone.ttf') format('truetype'),
+        }
+
+        @font-face {
+            font-family: 'Quentin';
+            src: url('/fonts/quentin_2/Quentin.woff2') format('woff2'),
+                url('/fonts/quentin_2/Quentin.otf') format('truetype');
+        }
+    </style>
+
+    <!-- colors and fonts -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-peach': '#FFF6DE',
+                        'brand-pink': '#E40F72',
+                        'brand-yellow': '#FAB537'
+                    },
+                    fontFamily: {
+                        'Borniarte': ['"Borniarte"'],
+                        'Quling': ['"Quling"'],
+                        'Typhone': ['"Typhone"'],
+                        'Quentin': ['"Quentin"']
+                    }
+
+                }
+            }
+        }
+    </script>
+
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+    <!-- Example (update with your actual font URL) -->
+    <link href="https://fonts.googleapis.com/css2?family=Borniarte&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Quling&display=swap" rel="stylesheet">
+
+    <script src="/include.js" defer></script>
+
+  <script>
+function orderPagination() {
+  return {
+    currentPage: 1,
+    perPage: 4,
+    orders: [
+      { id: 7066767, name: 'Premium Dry Fruit Sweet Combo', status: 'In Progress', date: 'April 20, 2025, 00:00', price: '₹1400.00', image: '/images/gift2.png' },
+      { id: 7066767, name: 'Premium Dry Fruit Sweet Combo', status: 'Delivered', date: 'April 20, 2025, 00:00', price: '₹1400.00', image: '/images/gift2.png' },
+      { id: 7066767, name: 'Premium Dry Fruit Sweet Combo', status: 'Delivered', date: 'April 20, 2025, 00:00', price: '₹1400.00', image: '/images/gift2.png' },
+      { id: 7066767, name: 'Premium Dry Fruit Sweet Combo', status: 'Delivered', date: 'April 20, 2025, 00:00', price: '₹1400.00', image: '/images/gift2.png' },
+      { id: 7066767, name: 'Premium Dry Fruit Sweet Combo', status: 'Delivered', date: 'April 20, 2025, 00:00', price: '₹1400.00', image: '/images/gift2.png' },
+      { id: 7066767, name: 'Premium Dry Fruit Sweet Combo', status: 'Delivered', date: 'April 20, 2025, 00:00', price: '₹1400.00', image: '/images/gift2.png' },
+    ],
+    get totalPages() {
+      return Math.ceil(this.orders.length / this.perPage);
+    },
+    get paginatedOrders() {
+      const start = (this.currentPage - 1) * this.perPage;
+      return this.orders.slice(start, start + this.perPage);
+    },
+    nextPage() {
+      if (this.currentPage < this.totalPages) this.currentPage++;
+    },
+    prevPage() {
+      if (this.currentPage > 1) this.currentPage--;
+    },
+  };
+}
+</script>
+
+</head>
+
+<body class="bg-brand-peach text-[#442f1c]">
+
+    <!-- Navbar -->
+    <div id="header"></div>
+
+    <!-- Main Content -->
+    <main class="relative md:flex px-5 py-5 md:px-40 md:py-20 md:gap-10 gap-20">
+
+        <!-- Top Left Decoration -->
+        <div class="absolute top-0 left-0 z-10 p-2">
+            <img src="/images/news-decor-top-left.png" class="w-14 md:w-40 lg:w-40" alt="">
+        </div>
+
+        <!-- Bottom Right Decoration -->
+        <div class="absolute bottom-0 right-0 z-10 p-2">
+            <img src="/images/news-decor-bottom-right.png" class="w-14 md:w-40 lg:w-40" alt="">
+        </div>
+
+        <!-- Desktop Sidebar (hidden on mobile) -->
+        <aside
+            class="hidden md:block w-64 h-fit shadow-md font-Borniarte text-[#717171] rounded-lg py-0 space-y-2 border">
+            <div class="px-6 text-gray-600"></div>
+
+            <a href="profile.html" class="flex items-center gap-3 px-6 py-2 hover:text-pink-600">
+                <i class="fas fa-store"></i> My Account
+            </a>
+            <a href="order-history.html" class="flex items-center gap-3 px-6 py-2 bg-pink-600 text-white font-Borniarte">
+                <i class="fas fa-box"></i> Order History
+            </a>
+            <a href="cart-cart.html" class="flex items-center gap-3 px-6 py-2 hover:text-pink-600">
+                <i class="fas fa-shopping-cart"></i> Shopping Cart
+            </a>
+            <a href="wishlist.html" class="flex items-center gap-3 px-6 py-2 hover:text-pink-600">
+                <i class="fas fa-heart"></i> Wishlist
+            </a>
+            <a href="settings.html" class="flex items-center gap-3 px-6 py-2 hover:text-pink-600">
+                <i class="fas fa-cog"></i> Setting
+            </a>
+            <a href="#" class="flex items-center gap-3 px-6 py-2 hover:text-pink-600">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+        </aside>
+
+        <!-- Mobile Sidebar Slider (visible only on small screens) -->
+        <div class="block md:hidden overflow-x-auto scroll-smooth whitespace-nowrap mb-5 px-4 py-3">
+            <div class="flex gap-3 w-max text-sm font-Borniarte text-[#717171]">
+                <a href="profile.html" class="flex items-center gap-2 px-4 py-2 rounded-md bg-[#FFF2D2] hover:text-pink-600">
+                    <i class="fas fa-store"></i> My Account
+                </a>
+                <a href="order-history.html" class="flex items-center gap-2 px-4 py-2 rounded-md bg-pink-600 text-white">
+                    <i class="fas fa-box"></i>Order History
+                </a>
+
+                <a href="cart-cart.html" class="flex items-center gap-2 px-4 py-2 rounded-md bg-[#FFF2D2] hover:text-pink-600">
+                    <i class="fas fa-shopping-cart"></i> Shopping Cart
+                </a>
+                <a href="wishlist.html" class="flex items-center gap-2 px-4 py-2 rounded-md bg-[#FFF2D2] hover:text-pink-600">
+                    <i class="fas fa-heart"></i> Wishlist
+                </a>
+                <a href="settings.html" class="flex items-center gap-2 px-4 py-2 rounded-md bg-[#FFF2D2] hover:text-pink-600">
+                    <i class="fas fa-cog"></i> Setting
+                </a>
+                <a href="#" class="flex items-center gap-2 px-4 py-2 rounded-md bg-[#FFF2D2] hover:text-pink-600">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </div>
+        </div>
+
+
+
+        <section class="font-Borniarte flex-1" x-data="orderPagination()" x-init="$nextTick(() => { scrollToTop(); })">
+            <div class="border border-black rounded-md shadow-sm overflow-x-auto">
+                <table class="min-w-[900px] w-full table-auto text-md">
+                    <thead class="bg-[#fff4db] text-left text-black">
+                        <tr>
+                            <th class="px-6 py-4 w-[300px]">Product Details</th>
+                            <th class="px-4 py-4 w-[120px]">Status</th>
+                            <th class="px-4 py-4 w-[180px]">Date</th>
+                            <th class="px-4 py-4 w-[100px]">Price</th>
+                            <th class="px-4 py-4 w-[150px]">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-gray-700">
+                        <template x-for="(order, index) in paginatedOrders" :key="index">
+                            <tr class="border-t">
+                                <td class="px-6 py-4 flex gap-4 items-center">
+                                    <img :src="order.image" class="w-20 h-16 rounded-xl" />
+                                    <div>
+                                        <div class="font-medium leading-tight" x-text="order.name"></div>
+                                        <div class="text-xs text-gray-500" x-text="'#' + order.id"></div>
+                                    </div>
+                                </td>
+                                <td class="px-4 py-4"
+                                    :class="order.status === 'Delivered' ? 'text-green-600' : 'text-blue-600'"
+                                    x-text="order.status"></td>
+                                <td class="px-4 py-4" x-text="order.date"></td>
+                                <td class="px-4 py-4" x-text="order.price"></td>
+                                <td class="px-4 py-4 text-blue-600 hover:underline cursor-pointer whitespace-nowrap">
+                                    View Details →</td>
+                            </tr>
+                        </template>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Pagination Controls -->
+            <div class="flex justify-between items-center mt-6 px-4 text-sm flex-wrap gap-y-3">
+                <!-- Page Numbers -->
+                <div class="flex gap-2">
+                    <template x-for="page in totalPages" :key="page">
+                        <button class="w-8 h-8 flex justify-center items-center rounded-full font-semibold"
+                            :class="currentPage === page ? 'bg-pink-600 text-white' : 'border border-gray-300 text-black'"
+                            @click="currentPage = page" x-text="String(page).padStart(2, '0')"></button>
+                    </template>
+                </div>
+
+                <!-- Prev / Next -->
+                <div class="flex items-center gap-3">
+                    <button class="text-sm font-semibold"
+                        :class="currentPage === 1 ? 'text-gray-400 cursor-not-allowed' : 'text-black'" @click="prevPage"
+                        :disabled="currentPage === 1">&lt; Prev</button>
+
+                    <span class="text-gray-400">|</span>
+
+                    <button class="text-sm font-semibold"
+                        :class="currentPage === totalPages ? 'text-gray-400 cursor-not-allowed' : 'text-black'"
+                        @click="nextPage" :disabled="currentPage === totalPages">Next &gt;</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <div id="footer"></div>
+
+</body>
+
+</html>

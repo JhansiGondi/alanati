@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+   <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- fonts -->
+  <style>
+    @font-face {
+      font-family: 'Borniarte';
+      src: url('/fonts/borniarte-Font/Borniarte.woff2') format('woff2'),
+        url('/fonts/borniarte-Font/Borniarte.otf') format('truetype');
+    }
+
+    @font-face {
+      font-family: 'Quling';
+      src: url('/fonts/quling-font/Quling.woff2') format('woff2'),
+        url('/fonts/quling-font/Quling.ttf') format('truetype');
+    }
+
+    @font-face {
+      font-family: 'Typhone';
+      src: url('/fonts/typhone-5037868/Typhone.woff2') format('woff2'),
+        url('/fonts/typhone-5037868/Typhone.otf') format('truetype'),
+                url('/fonts/typhone-5037868/Typhone.ttf') format('truetype'),
+    }
+
+    @font-face {
+      font-family: 'Quentin';
+      src: url('/fonts/quentin_2/Quentin.woff2') format('woff2'),
+        url('/fonts/quentin_2/Quentin.otf') format('truetype');
+    }
+  </style>
+
+  <!-- colors and fonts -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'brand-peach': '#FFF6DE',
+            'brand-pink': '#E40F72',
+            'brand-yellow': '#FAB537'
+          },
+          fontFamily: {
+            'Borniarte': ['"Borniarte"'],
+            'Quling': ['"Quling"'],
+            'Typhone': ['"Typhone"'],
+          }
+
+        }
+      }
+    }
+  </script>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <!-- Example (update with your actual font URL) -->
+  <link href="https://fonts.googleapis.com/css2?family=Borniarte&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Quling&display=swap" rel="stylesheet">
+
+  <script src="/include.js" defer></script>
+
+
+</head>
+<body class="bg-[#fffaf3] text-[#442f1c]">
+
+  <!-- Navbar -->
+ <div id="header"></div>
+
+
+
+    <section class="relative">
+  <!-- Top Left Decoration -->
+<div class="absolute top-0 left-0 z-10 p-2">
+  <img src="/images/news-decor-top-left.png" class="w-20 md:w-40 lg:w-40" alt="">
+</div>
+
+<!-- Bottom Right Decoration -->
+<div class="absolute bottom-0 right-0 z-10 p-2">
+  <img src="/images/news-decor-bottom-right.png" class="w-20 md:w-40 lg:w-40" alt="">
+</div>
+ 
+
+<!-- Order Success -->
+<section class="text-center py-20 px-6" x-data>
+  <div class="max-w-xl mx-auto">
+    <div class="flex justify-center mb-6">
+      <img src="/images/Payment-Success.png" alt="Success" class="w-18 h-18" />
+    </div>
+    <h2 class="text-2xl font-Quling mb-2">Your order is successfully placed</h2>
+    <p class="text-gray-600 text-md font-Borniarte">
+      Your order is successfully placed. Your order is successfully placed. Your order is successfully placed.
+    </p>
+
+    <div class="mt-8 flex justify-center gap-4 font-Borniarte">
+      <a href="/view-order" class="bg-[#e10076] text-white px-5 py-2 rounded hover:bg-pink-700 text-md flex items-center gap-2">
+        View Order →
+      </a>
+      <a href="/shop" class="bg-[#e10076] text-white px-5 py-2 rounded hover:bg-pink-700 text-md flex items-center gap-2">
+        Continue Shopping →
+      </a>
+    </div>
+  </div>
+</section>
+
+
+</section>
+
+  <!-- Footer -->
+ <div id="footer"></div>
+
+</body>
+</html>

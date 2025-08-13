@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us – Alanati Pindivantalu</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- fonts -->
+  <style>
+    @font-face {
+      font-family: 'Borniarte';
+      src: url('/fonts/borniarte-Font/Borniarte.woff2') format('woff2'),
+        url('/fonts/borniarte-Font/Borniarte.otf') format('truetype');
+    }
+
+    @font-face {
+      font-family: 'Quling';
+      src: url('/fonts/quling-font/Quling.woff2') format('woff2'),
+        url('/fonts/quling-font/Quling.ttf') format('truetype');
+    }
+
+    @font-face {
+      font-family: 'Typhone';
+      src: url('/fonts/typhone-5037868/Typhone.woff2') format('woff2'),
+        url('/fonts/typhone-5037868/Typhone.otf') format('truetype'),
+        url('/fonts/typhone-5037868/Typhone.ttf') format('truetype'),
+    }
+
+    @font-face {
+      font-family: 'Quentin';
+      src: url('/fonts/quentin_2/Quentin.woff2') format('woff2'),
+        url('/fonts/quentin_2/Quentin.otf') format('truetype');
+    }
+  </style>
+
+  <!-- colors and fonts -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'brand-peach': '#FFF6DE',
+            'brand-pink': '#E40F72',
+            'brand-yellow': '#FAB537'
+          },
+          fontFamily: {
+            'Borniarte': ['"Borniarte"'],
+            'Quling': ['"Quling"'],
+            'Typhone': ['"Typhone"'],
+          }
+
+        }
+      }
+    }
+  </script>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <!-- Example (update with your actual font URL) -->
+  <link href="https://fonts.googleapis.com/css2?family=Borniarte&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Quling&display=swap" rel="stylesheet">
+
+  <script src="/include.js" defer></script>
+
+</head>
+
+<body class="bg-brand-peach text-[#442f1c]">
+
+  <!-- Navbar -->
+    <div id="header" class="md:hidden lg:hidden"></div>
+
+           <header
+        class="font-Borniarte sticky top-0 z-50 bg-brand-pink text-[18px] text-white ps-40 py-1 flex justify-between items-center hidden md:flex">
+        <nav class="flex gap-20">
+            <a href="index.html" class="hover:text-brand-yellow">Home</a>
+            <a href="shop.html" class="hover:text-brand-yellow">Shop</a>
+            <a href="about-us.html" class="hover:text-brand-yellow">About</a>
+            <a href="contact-us.html" class="hover:text-brand-yellow text-brand-yellow">Contact</a>
+        </nav>
+
+        <a href="index.html"> <img src="/images/logo.png" alt="Logo" class="h-23 items-center" />
+        </a>
+        <div class="flex gap-10 pe-10 items-center">
+            <a href="bulk-orders.html" class="hover:text-brand-yellow">Bulk Order</a>
+            <a href="giftboxes.html" class="hover:text-brand-yellow">Gift Box</a>
+            <div class="flex gap-10 pe-20 items-center text-xl">
+                <a href="wishlist.html" class="hover:text-brand-yellow"><i class="fas fa-heart"></i></a>
+                <a href="#" class="hover:text-brand-yellow"><i class="fas fa-search"></i></a>
+                <a href="profile.html" class="hover:text-brand-yellow"><i class="far fa-user"></i></a>
+                <!-- 🛒 Cart with Hover Popup -->
+                <div class="relative group">
+                    <!-- Cart Icon -->
+                    <a href="cart-cart.html" class="hover:text-brand-yellow text-xl">
+                        <i class="fas fa-shopping-cart"></i>
+                    </a>
+
+                    <!-- Cart Popup -->
+                    <div
+                        class="absolute top-9 right-0 w-[350px] bg-[#fef6e6] text-black rounded-2xl shadow-2xl border border-yellow-300 p-4 hidden group-hover:block z-50">
+                        <div class="text-lg font-Borniarte mb-4 flex justify-between items-center">
+                            <span><i class="fas fa-shopping-cart me-2"></i>Shopping Cart</span>
+                            <i class="fas fa-times text-red-500 cursor-pointer text-md"></i>
+                        </div>
+
+                        <!-- Cart Items -->
+                        <div class="space-y-3 overflow-y-auto">
+                            <!-- Single Cart Item -->
+                            <div class="flex gap-3 border border-yellow-300 p-2 rounded-xl">
+                                <img src="/images/snack1.jpg" class="w-16 h-16 object-cover rounded" alt="Product" />
+                                <div class="flex-1">
+                                    <div class="flex justify-between text-sm">
+                                        ₹1300.00
+                                        <i class="fas fa-trash text-red-500"></i>
+                                    </div>
+                                    <p class="text-sm text-gray-700">Premium Dry Fruit Sweet Combo</p>
+                                    <div class="flex items-center gap-1 mt-1 text-sm">
+                                        <div class="border px-1">-</div>
+                                        <span>1</span>
+                                        <div class="border px-1">+</div>
+                                        <span>Grams</span>
+                                        <div class="bg-black text-white px-2 py-0.5 rounded">500g</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex gap-3 border border-yellow-300 p-2 rounded-xl">
+                                <img src="/images/snack1.jpg" class="w-16 h-16 object-cover rounded" alt="Product" />
+                                <div class="flex-1">
+                                    <div class="flex justify-between text-sm">
+                                        ₹1300.00
+                                        <i class="fas fa-trash text-red-500"></i>
+                                    </div>
+                                    <p class="text-sm text-gray-700">Premium Dry Fruit Sweet Combo</p>
+                                    <div class="flex items-center gap-1 mt-1 text-sm">
+                                        <div class="border px-1">-</div>
+                                        <span>1</span>
+                                        <div class="border px-1">+</div>
+                                        <span>Grams</span>
+                                        <div class="bg-black text-white px-2 py-0.5 rounded">500g</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex gap-3 border border-yellow-300 p-2 rounded-xl">
+                                <img src="/images/snack1.jpg" class="w-16 h-16 object-cover rounded" alt="Product" />
+                                <div class="flex-1">
+                                    <div class="flex justify-between text-sm">
+                                        ₹1300.00
+                                        <i class="fas fa-trash text-red-500"></i>
+                                    </div>
+                                    <p class="text-sm text-gray-700">Premium Dry Fruit Sweet Combo</p>
+                                    <div class="flex items-center gap-1 mt-1 text-sm">
+                                        <div class="border px-1">-</div>
+                                        <span>1</span>
+                                        <div class="border px-1">+</div>
+                                        <span>Grams</span>
+                                        <div class="bg-black text-white px-2 py-0.5 rounded">500g</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- You can duplicate above for more items -->
+                        </div>
+
+                        <!-- Total and Checkout -->
+                        <div class="mt-4 border-t pt-3 text-sm">
+                            <div class="flex justify-between">
+                                <span>Estimated Total</span>
+                                <span class="text-xl">₹5,439.8</span>
+                            </div>
+                            <p class="text-[12px] text-gray-500 mt-1">Taxes included. Discounts and shipping calculated
+                                at
+                                checkout.</p>
+                            <button
+                                class="bg-pink-600 text-white w-full mt-3 py-1.5 text-sm flex items-center justify-center gap-2">
+                                Checkout <i class="fas fa-arrow-right text-sm"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+  <section class="relative overflow-hidden py-10 px-4">
+    <!-- Breadcrumb + Heading -->
+    <div class="ps-4 md:ps-40 mb-2 md:mb-4">
+   <div class="text-sm md:text-lg text-gray-700">    
+    <a href="index.html"> <span class="text-black font-Borniarte">Home</span> </a> ›
+        <span class="font-Borniarte text-brand-pink">Contact Us</span>
+      </div>
+    </div>
+
+    <!-- Left Mandala -->
+    <img src="/images/flower1.png" alt="Mandala Left" class="absolute left-0 bottom-5 h-20 w-10 md:h-60 md:w-28 z-0" />
+
+    <!-- Right Mandala -->
+    <img src="/images/flower2.png" alt="Mandala Right" class="absolute right-0 top-5 h-20 w-10 md:h-60 md:w-28 z-0" />
+
+    <!-- Center Content: Text + Image -->
+    <div class="flex flex-col2 md:flex-row items-center relative z-10 px-10 md:px-60">
+      <!-- Text -->
+      <div class="text-left md:text-left md:ms-20 w-[900px] md:w-[500px]">
+        <h1 class="text-2xl md:text-5xl text-brand-pink mb-0 md:mb-4 font-Quling">Contact US</h1>
+        <p class="text-brand-pink text-[12px] md:text-[20px] font-Borniarte leading-relaxed mb-2 md:w-[350px]">
+          We'd Love to Hear From You
+        </p>
+        <p class="text-brand-pink text-[12px] md:text-[16px] font-Borniarte leading-relaxed md:w-[400px]">
+          Whether it’s a question, feedback, or a special order, we’re here to help.
+        </p>
+      </div>
+
+      <!-- Image of Sweets -->
+      <div class="md:mt-8 mt-2 md:mt-0">
+        <img src="/images/contact-image.png" alt="Sweets" class="w-[400px] md:w-72 max-w-full md:mx-0" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Info & Form -->
+  <section class="max-w-7xl px-4 sm:px-10 md:px-20 py-10 md:py-12 pb-20">
+    <h2 class="text-xl hidden sm:text-2xl font-Quling text-[#e10076] mb-8 sm:mb-10">Contact Us With Support Line</h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10">
+      <!-- Right Column: Form (Shown First on Mobile) -->
+      <form class="order-1 md:order-2 bg-[#fff2d2] border border-white rounded-2xl pt-8 md:pt-10 p-4 space-y-4 md:h-[500px] md:w-[750px] w-full">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <input type="text" placeholder="Name*"
+            class="font-Borniarte w-full px-4 py-2 rounded-lg border-[#FBCC24]/50 bg-[#FFEAB6] border text-sm sm:text-base" />
+          <input type="text" placeholder="Phone no*"
+            class="font-Borniarte w-full px-4 py-2 rounded-lg border-[#FBCC24]/50 bg-[#FFEAB6] border text-sm sm:text-base" />
+          <input type="email" placeholder="Email ID*"
+            class="font-Borniarte w-full px-4 py-2 rounded-lg border-[#FBCC24]/50 bg-[#FFEAB6] border text-sm sm:text-base" />
+        </div>
+        <textarea placeholder="Your Comments" rows="4"
+          class="font-Borniarte w-full px-4 py-2 rounded-lg border-[#FBCC24]/50 bg-[#FFEAB6] border text-sm sm:text-base"></textarea>
+        <div class="flex items-start gap-2 text-xs sm:text-sm">
+          <input type="checkbox" class="mt-1">
+          <label class="font-Typhone">I agree to the Terms & Conditions and Privacy Policy and I am giving my consent to
+            receive updates through SMS/email</label>
+        </div>
+        <div class="flex justify-center">
+          <button type="submit"
+            class="font-Borniarte bg-[#e10076] text-white px-10 sm:px-20 py-2 rounded-xl hover:bg-pink-700 mb-6 sm:mb-10">
+            Submit Form
+          </button>
+        </div>
+      </form>
+
+      <!-- Left Column: Support Info (Shown Second on Mobile) -->
+      <div class="order-2 md:order-1 space-y-6">
+        <h2 class="text-xl sm:text-2xl font-Quling text-[#e10076] mb-8 sm:mb-10">Contact Us With Support Line</h2>
+
+        <!-- Phone Section -->
+        <div class="bg-[#FFF6DE] border border-[#FBCC24]/50 rounded-2xl px-6 sm:px-8 md:px-10 py-4 sm:py-5">
+          <p class="font-Borniarte text-lg sm:text-xl mb-2">To Know More</p>
+          <div class="flex items-start space-x-4">
+            <img src="/images/phone.png" alt="Phone" class="w-7 h-7 sm:w-8 sm:h-8 mt-1" />
+            <div>
+              <p class="font-Borniarte text-lg sm:text-xl">Call Now</p>
+              <div class="font-Typhone text-base sm:text-lg">
+                <p>1800 123 3004<br />+91 9122333004</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Email Section -->
+        <div class="bg-[#FFF6DE] border border-[#FBCC24]/50 rounded-2xl px-6 sm:px-8 md:px-10 py-4 sm:py-5">
+          <p class="font-Borniarte text-lg sm:text-xl mb-2">To Know More</p>
+          <div class="flex items-start space-x-4">
+            <img src="/images/email.png" alt="Email" class="w-8 h-8 sm:w-10 sm:h-10 mt-1" />
+            <div>
+              <p class="font-Borniarte text-lg sm:text-xl">Email now</p>
+              <div class="font-Typhone text-base sm:text-lg">
+                <p>info@example.com</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Location Section -->
+        <div class="bg-[#FFF6DE] border border-[#FBCC24]/50 rounded-2xl px-6 sm:px-8 md:px-10 py-4 sm:py-5">
+          <p class="font-Borniarte text-lg sm:text-xl mb-2">To Visit</p>
+          <div class="flex items-start space-x-4">
+            <img src="/images/location.png" alt="Location" class="w-8 h-8 sm:w-10 sm:h-10 mt-1" />
+            <div>
+              <p class="font-Borniarte text-lg sm:text-xl">Address</p>
+              <div class="font-Typhone text-base sm:text-lg">
+                <p>Gachibowli, Hyderabad</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Footer -->
+        <p class="text-base sm:text-lg font-Typhone text-[#767676] text-start">
+          Customer support always open at 9am to 6pm on everyday
+        </p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Footer -->
+  <div id="footer"></div>
+
+</body>
+
+</html>

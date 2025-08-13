@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Wishlist – Alanati Pindivantalu</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- fonts -->
+  <style>
+    @font-face {
+      font-family: 'Borniarte';
+      src: url('/fonts/borniarte-Font/Borniarte.woff2') format('woff2'),
+        url('/fonts/borniarte-Font/Borniarte.otf') format('truetype');
+    }
+
+    @font-face {
+      font-family: 'Quling';
+      src: url('/fonts/quling-font/Quling.woff2') format('woff2'),
+        url('/fonts/quling-font/Quling.ttf') format('truetype');
+    }
+
+    @font-face {
+      font-family: 'Typhone';
+      src: url('/fonts/typhone-5037868/Typhone.woff2') format('woff2'),
+        url('/fonts/typhone-5037868/Typhone.otf') format('truetype'),
+        url('/fonts/typhone-5037868/Typhone.ttf') format('truetype'),
+    }
+
+    @font-face {
+      font-family: 'Quentin';
+      src: url('/fonts/quentin_2/Quentin.woff2') format('woff2'),
+        url('/fonts/quentin_2/Quentin.otf') format('truetype');
+    }
+  </style>
+
+  <!-- colors and fonts -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'brand-peach': '#FFF6DE',
+            'brand-pink': '#E40F72',
+            'brand-yellow': '#FAB537'
+          },
+          fontFamily: {
+            'Borniarte': ['"Borniarte"'],
+            'Quling': ['"Quling"'],
+            'Typhone': ['"Typhone"'],
+          }
+
+        }
+      }
+    }
+  </script>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <!-- Example (update with your actual font URL) -->
+  <link href="https://fonts.googleapis.com/css2?family=Borniarte&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Quling&display=swap" rel="stylesheet">
+
+  <script src="/include.js" defer></script>
+
+</head>
+
+<body class="bg-brand-peach">
+
+  <!-- Navbar -->
+    <div id="header" class="md:hidden lg:hidden"></div>
+
+      <header
+        class="font-Borniarte sticky top-0 z-50 bg-brand-pink text-[18px] text-white ps-40 py-1 flex justify-between items-center hidden md:flex">
+        <nav class="flex gap-20">
+            <a href="index.html" class="hover:text-brand-yellow">Home</a>
+            <a href="shop.html" class="hover:text-brand-yellow">Shop</a>
+            <a href="about-us.html" class="hover:text-brand-yellow">About</a>
+            <a href="contact-us.html" class="hover:text-brand-yellow">Contact</a>
+        </nav>
+
+        <a href="index.html"> <img src="/images/logo.png" alt="Logo" class="h-23 items-center" />
+        </a>
+        <div class="flex gap-10 pe-10 items-center">
+            <a href="bulk-orders.html" class="hover:text-brand-yellow">Bulk Order</a>
+            <a href="giftboxes.html" class="hover:text-brand-yellow">Gift Box</a>
+            <div class="flex gap-10 pe-20 items-center text-xl">
+                <a href="wishlist.html" class="hover:text-brand-yellow text-brand-yellow"><i class="fas fa-heart"></i></a>
+                <a href="#" class="hover:text-brand-yellow"><i class="fas fa-search"></i></a>
+                <a href="profile.html" class="hover:text-brand-yellow"><i class="far fa-user"></i></a>
+                <!-- 🛒 Cart with Hover Popup -->
+                <div class="relative group">
+                    <!-- Cart Icon -->
+                    <a href="cart-cart.html" class="hover:text-brand-yellow text-xl">
+                        <i class="fas fa-shopping-cart"></i>
+                    </a>
+
+                    <!-- Cart Popup -->
+                    <div
+                        class="absolute top-9 right-0 w-[350px] bg-[#fef6e6] text-black rounded-2xl shadow-2xl border border-yellow-300 p-4 hidden group-hover:block z-50">
+                        <div class="text-lg font-Borniarte mb-4 flex justify-between items-center">
+                            <span><i class="fas fa-shopping-cart me-2"></i>Shopping Cart</span>
+                            <i class="fas fa-times text-red-500 cursor-pointer text-md"></i>
+                        </div>
+
+                        <!-- Cart Items -->
+                        <div class="space-y-3 overflow-y-auto">
+                            <!-- Single Cart Item -->
+                            <div class="flex gap-3 border border-yellow-300 p-2 rounded-xl">
+                                <img src="/images/snack1.jpg" class="w-16 h-16 object-cover rounded" alt="Product" />
+                                <div class="flex-1">
+                                    <div class="flex justify-between text-sm">
+                                        ₹1300.00
+                                        <i class="fas fa-trash text-red-500"></i>
+                                    </div>
+                                    <p class="text-sm text-gray-700">Premium Dry Fruit Sweet Combo</p>
+                                    <div class="flex items-center gap-1 mt-1 text-sm">
+                                        <div class="border px-1">-</div>
+                                        <span>1</span>
+                                        <div class="border px-1">+</div>
+                                        <span>Grams</span>
+                                        <div class="bg-black text-white px-2 py-0.5 rounded">500g</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex gap-3 border border-yellow-300 p-2 rounded-xl">
+                                <img src="/images/snack1.jpg" class="w-16 h-16 object-cover rounded" alt="Product" />
+                                <div class="flex-1">
+                                    <div class="flex justify-between text-sm">
+                                        ₹1300.00
+                                        <i class="fas fa-trash text-red-500"></i>
+                                    </div>
+                                    <p class="text-sm text-gray-700">Premium Dry Fruit Sweet Combo</p>
+                                    <div class="flex items-center gap-1 mt-1 text-sm">
+                                        <div class="border px-1">-</div>
+                                        <span>1</span>
+                                        <div class="border px-1">+</div>
+                                        <span>Grams</span>
+                                        <div class="bg-black text-white px-2 py-0.5 rounded">500g</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex gap-3 border border-yellow-300 p-2 rounded-xl">
+                                <img src="/images/snack1.jpg" class="w-16 h-16 object-cover rounded" alt="Product" />
+                                <div class="flex-1">
+                                    <div class="flex justify-between text-sm">
+                                        ₹1300.00
+                                        <i class="fas fa-trash text-red-500"></i>
+                                    </div>
+                                    <p class="text-sm text-gray-700">Premium Dry Fruit Sweet Combo</p>
+                                    <div class="flex items-center gap-1 mt-1 text-sm">
+                                        <div class="border px-1">-</div>
+                                        <span>1</span>
+                                        <div class="border px-1">+</div>
+                                        <span>Grams</span>
+                                        <div class="bg-black text-white px-2 py-0.5 rounded">500g</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- You can duplicate above for more items -->
+                        </div>
+
+                        <!-- Total and Checkout -->
+                        <div class="mt-4 border-t pt-3 text-sm">
+                            <div class="flex justify-between">
+                                <span>Estimated Total</span>
+                                <span class="text-xl">₹5,439.8</span>
+                            </div>
+                            <p class="text-[12px] text-gray-500 mt-1">Taxes included. Discounts and shipping calculated
+                                at
+                                checkout.</p>
+                            <button
+                                class="bg-pink-600 text-white w-full mt-3 py-1.5 text-sm flex items-center justify-center gap-2">
+                                Checkout <i class="fas fa-arrow-right text-sm"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+  <!-- Wishlist Section with Decorative Image Borders -->
+  <img src="/images/frame1.png" alt="Top Border" class="w-full h-8 md:h-12" />
+
+
+  <img src="/images/frame-left.png" class="absolute md:block hidden top-0 left-0 min-h-[1400px] w-[44px] z-50" />
+  <img src="/images/frame-right.png" alt="Right Border"
+    class="absolute md:block hidden top-0 right-0 h-[1400px] w-[44px] z-10 object-cover pointer-events-none" />
+
+  <!-- Wishlist Section with Decorative 4-Side Border -->
+  <div class="relative me-20 flex items-center justify-center" style="min-height: 100%;">
+
+    <!-- Left & Right Border Images (full height needs to be visible!) -->
+
+
+    <!-- Wrapper with Alpine.js -->
+    <div x-data="{ count: 0 }" x-init="count = $el.querySelectorAll('.wishlist-card').length"
+      class="relative max-w-7xl min-h-[700px]">
+
+      <!-- Main Content Block -->
+      <div class="relative z-20 bg-[#fff4e4] px-6 pt-10 pb-[60px]">
+
+        <!-- Header with Live Count -->
+        <section class="mb-4">
+          <p class="text-[18px] font-Borniarte mb-4"><a href="index.html">Home</a>  ›  <span class="text-brand-pink font-Borniarte">My
+              Wishlist</span></p>
+          <h1 class="text-2xl font-Borniarte mb-5">
+            My Wishlist <span class="text-sm font-Typhone"><span x-text="count"></span> items</span>
+          </h1>
+        </section>
+
+        <!-- Wishlist Grid -->
+        <section>
+      <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-4 md:gap-32 gap-20">
+
+            <!-- Card 1 -->
+            <div
+              class="wishlist-card bg-[#fff4e4] rounded-xl border-[#fce081] shadow-md overflow-hidden border relative md:h-fit h-[210px] w-[180px] md:w-[300px]">
+              <button
+                class="absolute top-2 right-2 w-6 h-6 bg-red-600 text-white rounded-full text-xs font-bold leading-[1.3] hover:bg-red-700">
+                ✕
+              </button>
+              <img src="/images/snack2.jpg" alt="Pappu Chekkalu" class="w-full h-28 md:h-48 object-cover rounded-t-xl">
+              <div class="text-center py-1 md:px-4 md:py-3">
+                <p class="text-brand-pink font-Borniarte text-md md:text-lg">Pappu Chekallu</p>
+                <p class="text-black font-Borniarte text-md md:text-lg mt-1">₹ 200</p>
+              </div>
+
+              <button
+                class="w-full text-brand-pink bg-[#FAB537] py-3 font-Quling text-sm rounded-b-xl hover:bg-[#eaa904] transition">
+                MOVE TO BAG
+              </button>
+            </div>
+
+            <!-- Card 2 -->
+            <div
+              class="wishlist-card bg-[#fff4e4] rounded-xl border-[#fce081] shadow-md overflow-hidden border relative md:h-fit h-[210px] w-[180px] md:w-[300px]">
+              <button
+                class="absolute top-2 right-2 w-6 h-6 bg-red-600 text-white rounded-full text-xs font-bold leading-[1.3] hover:bg-red-700">
+                ✕
+              </button>
+              <img src="/images/gift2.png" alt="Pappu Chekkalu" class="w-full h-28 md:h-48 object-cover rounded-t-xl">
+              <div class="text-center py-1 md:px-4 md:py-3">
+                <p class="text-brand-pink font-Borniarte text-md md:text-lg">Pappu Chekallu</p>
+                <p class="text-black font-Borniarte text-md md:text-lg mt-1">₹ 200</p>
+              </div>
+
+              <button
+                class="w-full text-brand-pink bg-[#FAB537] py-3 font-Quling text-sm rounded-b-xl hover:bg-[#eaa904] transition">
+                MOVE TO BAG
+              </button>
+            </div>
+
+            <!-- Card 3 -->
+             <div
+              class="wishlist-card bg-[#fff4e4] rounded-xl border-[#fce081] shadow-md overflow-hidden border relative md:h-fit h-[210px] w-[180px] md:w-[300px]">
+              <button
+                class="absolute top-2 right-2 w-6 h-6 bg-red-600 text-white rounded-full text-xs font-bold leading-[1.3] hover:bg-red-700">
+                ✕
+              </button>
+              <img src="/images/snack1.jpg" alt="Pappu Chekkalu" class="w-full h-28 md:h-48 object-cover rounded-t-xl">
+              <div class="text-center py-1 md:px-4 md:py-3">
+                <p class="text-brand-pink font-Borniarte text-md md:text-lg">Pappu Chekallu</p>
+                <p class="text-black font-Borniarte text-md md:text-lg mt-1">₹ 200</p>
+              </div>
+
+              <button
+                class="w-full text-brand-pink bg-[#FAB537] py-3 font-Quling text-sm rounded-b-xl hover:bg-[#eaa904] transition">
+                MOVE TO BAG
+              </button>
+            </div>
+
+            <!-- Card 4 -->
+            <div
+              class="wishlist-card bg-[#fff4e4] rounded-xl border-[#fce081] shadow-md overflow-hidden border relative md:h-fit h-[210px] w-[180px] md:w-[300px]">
+              <button
+                class="absolute top-2 right-2 w-6 h-6 bg-red-600 text-white rounded-full text-xs font-bold leading-[1.3] hover:bg-red-700">
+                ✕
+              </button>
+              <img src="/images/gift6.png" alt="Pappu Chekkalu" class="w-full h-28 md:h-48 object-cover rounded-t-xl">
+              <div class="text-center py-1 md:px-4 md:py-3">
+                <p class="text-brand-pink font-Borniarte text-md md:text-lg">Pappu Chekallu</p>
+                <p class="text-black font-Borniarte text-md md:text-lg mt-1">₹ 200</p>
+              </div>
+
+              <button
+                class="w-full text-brand-pink bg-[#FAB537] py-3 font-Quling text-sm rounded-b-xl hover:bg-[#eaa904] transition">
+                MOVE TO BAG
+              </button>
+            </div>
+
+
+          </div>
+          <br>
+                <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-4 md:gap-32 gap-20">
+
+
+            <!-- Card 1 -->
+            <div
+              class="wishlist-card bg-[#fff4e4] rounded-xl border-[#fce081] shadow-md overflow-hidden border relative md:h-fit h-[210px] w-[180px] md:w-[300px]">
+              <button
+                class="absolute top-2 right-2 w-6 h-6 bg-red-600 text-white rounded-full text-xs font-bold leading-[1.3] hover:bg-red-700">
+                ✕
+              </button>
+              <img src="/images/snack2.jpg" alt="Pappu Chekkalu" class="w-full h-28 md:h-48 object-cover rounded-t-xl">
+              <div class="text-center py-1 md:px-4 md:py-3">
+                <p class="text-brand-pink font-Borniarte text-md md:text-lg">Pappu Chekallu</p>
+                <p class="text-black font-Borniarte text-md md:text-lg mt-1">₹ 200</p>
+              </div>
+
+              <button
+                class="w-full text-brand-pink bg-[#FAB537] py-3 font-Quling text-sm rounded-b-xl hover:bg-[#eaa904] transition">
+                MOVE TO BAG
+              </button>
+            </div>
+
+            <!-- Card 2 -->
+            <div
+              class="wishlist-card bg-[#fff4e4] rounded-xl border-[#fce081] shadow-md overflow-hidden border relative md:h-fit h-[210px] w-[180px] md:w-[300px]">
+              <button
+                class="absolute top-2 right-2 w-6 h-6 bg-red-600 text-white rounded-full text-xs font-bold leading-[1.3] hover:bg-red-700">
+                ✕
+              </button>
+              <img src="/images/gift2.png" alt="Pappu Chekkalu" class="w-full h-28 md:h-48 object-cover rounded-t-xl">
+              <div class="text-center py-1 md:px-4 md:py-3">
+                <p class="text-brand-pink font-Borniarte text-md md:text-lg">Pappu Chekallu</p>
+                <p class="text-black font-Borniarte text-md md:text-lg mt-1">₹ 200</p>
+              </div>
+
+              <button
+                class="w-full text-brand-pink bg-[#FAB537] py-3 font-Quling text-sm rounded-b-xl hover:bg-[#eaa904] transition">
+                MOVE TO BAG
+              </button>
+            </div>
+
+            <!-- Card 3 -->
+             <div
+              class="wishlist-card bg-[#fff4e4] rounded-xl border-[#fce081] shadow-md overflow-hidden border relative md:h-fit h-[210px] w-[180px] md:w-[300px]">
+              <button
+                class="absolute top-2 right-2 w-6 h-6 bg-red-600 text-white rounded-full text-xs font-bold leading-[1.3] hover:bg-red-700">
+                ✕
+              </button>
+              <img src="/images/snack1.jpg" alt="Pappu Chekkalu" class="w-full h-28 md:h-48 object-cover rounded-t-xl">
+              <div class="text-center py-1 md:px-4 md:py-3">
+                <p class="text-brand-pink font-Borniarte text-md md:text-lg">Pappu Chekallu</p>
+                <p class="text-black font-Borniarte text-md md:text-lg mt-1">₹ 200</p>
+              </div>
+
+              <button
+                class="w-full text-brand-pink bg-[#FAB537] py-3 font-Quling text-sm rounded-b-xl hover:bg-[#eaa904] transition">
+                MOVE TO BAG
+              </button>
+            </div>
+
+            <!-- Card 4 -->
+            <div
+              class="wishlist-card bg-[#fff4e4] rounded-xl border-[#fce081] shadow-md overflow-hidden border relative md:h-fit h-[210px] w-[180px] md:w-[300px]">
+              <button
+                class="absolute top-2 right-2 w-6 h-6 bg-red-600 text-white rounded-full text-xs font-bold leading-[1.3] hover:bg-red-700">
+                ✕
+              </button>
+              <img src="/images/gift6.png" alt="Pappu Chekkalu" class="w-full h-28 md:h-48 object-cover rounded-t-xl">
+              <div class="text-center py-1 md:px-4 md:py-3">
+                <p class="text-brand-pink font-Borniarte text-md md:text-lg">Pappu Chekallu</p>
+                <p class="text-black font-Borniarte text-md md:text-lg mt-1">₹ 200</p>
+              </div>
+
+              <button
+                class="w-full text-brand-pink bg-[#FAB537] py-3 font-Quling text-sm rounded-b-xl hover:bg-[#eaa904] transition">
+                MOVE TO BAG
+              </button>
+            </div>
+
+
+          </div>
+          <br>
+                 <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-4 md:gap-32 gap-20">
+
+
+            <!-- Card 1 -->
+            <div
+              class="wishlist-card bg-[#fff4e4] rounded-xl border-[#fce081] shadow-md overflow-hidden border relative md:h-fit h-[210px] w-[180px] md:w-[300px]">
+              <button
+                class="absolute top-2 right-2 w-6 h-6 bg-red-600 text-white rounded-full text-xs font-bold leading-[1.3] hover:bg-red-700">
+                ✕
+              </button>
+              <img src="/images/snack2.jpg" alt="Pappu Chekkalu" class="w-full h-28 md:h-48 object-cover rounded-t-xl">
+              <div class="text-center py-1 md:px-4 md:py-3">
+                <p class="text-brand-pink font-Borniarte text-md md:text-lg">Pappu Chekallu</p>
+                <p class="text-black font-Borniarte text-md md:text-lg mt-1">₹ 200</p>
+              </div>
+
+              <button
+                class="w-full text-brand-pink bg-[#FAB537] py-3 font-Quling text-sm rounded-b-xl hover:bg-[#eaa904] transition">
+                MOVE TO BAG
+              </button>
+            </div>
+
+            <!-- Card 2 -->
+            <div
+              class="wishlist-card bg-[#fff4e4] rounded-xl border-[#fce081] shadow-md overflow-hidden border relative md:h-fit h-[210px] w-[180px] md:w-[300px]">
+              <button
+                class="absolute top-2 right-2 w-6 h-6 bg-red-600 text-white rounded-full text-xs font-bold leading-[1.3] hover:bg-red-700">
+                ✕
+              </button>
+              <img src="/images/gift2.png" alt="Pappu Chekkalu" class="w-full h-28 md:h-48 object-cover rounded-t-xl">
+              <div class="text-center py-1 md:px-4 md:py-3">
+                <p class="text-brand-pink font-Borniarte text-md md:text-lg">Pappu Chekallu</p>
+                <p class="text-black font-Borniarte text-md md:text-lg mt-1">₹ 200</p>
+              </div>
+
+              <button
+                class="w-full text-brand-pink bg-[#FAB537] py-3 font-Quling text-sm rounded-b-xl hover:bg-[#eaa904] transition">
+                MOVE TO BAG
+              </button>
+            </div>
+
+            <!-- Card 3 -->
+             <div
+              class="wishlist-card bg-[#fff4e4] rounded-xl border-[#fce081] shadow-md overflow-hidden border relative md:h-fit h-[210px] w-[180px] md:w-[300px]">
+              <button
+                class="absolute top-2 right-2 w-6 h-6 bg-red-600 text-white rounded-full text-xs font-bold leading-[1.3] hover:bg-red-700">
+                ✕
+              </button>
+              <img src="/images/snack1.jpg" alt="Pappu Chekkalu" class="w-full h-28 md:h-48 object-cover rounded-t-xl">
+              <div class="text-center py-1 md:px-4 md:py-3">
+                <p class="text-brand-pink font-Borniarte text-md md:text-lg">Pappu Chekallu</p>
+                <p class="text-black font-Borniarte text-md md:text-lg mt-1">₹ 200</p>
+              </div>
+
+              <button
+                class="w-full text-brand-pink bg-[#FAB537] py-3 font-Quling text-sm rounded-b-xl hover:bg-[#eaa904] transition">
+                MOVE TO BAG
+              </button>
+            </div>
+
+            <!-- Card 4 -->
+            <div
+              class="wishlist-card bg-[#fff4e4] rounded-xl border-[#fce081] shadow-md overflow-hidden border relative md:h-fit h-[210px] w-[180px] md:w-[300px]">
+              <button
+                class="absolute top-2 right-2 w-6 h-6 bg-red-600 text-white rounded-full text-xs font-bold leading-[1.3] hover:bg-red-700">
+                ✕
+              </button>
+              <img src="/images/gift6.png" alt="Pappu Chekkalu" class="w-full h-28 md:h-48 object-cover rounded-t-xl">
+              <div class="text-center py-1 md:px-4 md:py-3">
+                <p class="text-brand-pink font-Borniarte text-md md:text-lg">Pappu Chekallu</p>
+                <p class="text-black font-Borniarte text-md md:text-lg mt-1">₹ 200</p>
+              </div>
+
+              <button
+                class="w-full text-brand-pink bg-[#FAB537] py-3 font-Quling text-sm rounded-b-xl hover:bg-[#eaa904] transition">
+                MOVE TO BAG
+              </button>
+            </div>
+
+
+          </div>
+
+        </section>
+
+      </div>
+    </div>
+
+  </div>
+
+
+  <img src="/images/frame2.png" alt="Bottom Border" class="w-full mb-10 h-8 md:h-12" />
+
+  <!-- Footer -->
+  <div id="footer"></div>
+
+</body>
+
+</html>

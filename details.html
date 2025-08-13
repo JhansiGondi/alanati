@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Details Page – Alanati Pindivantalu</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- fonts -->
+  <style>
+    @font-face {
+      font-family: 'Borniarte';
+      src: url('/fonts/borniarte-Font/Borniarte.woff2') format('woff2'),
+        url('/fonts/borniarte-Font/Borniarte.otf') format('truetype');
+    }
+
+    @font-face {
+      font-family: 'Quling';
+      src: url('/fonts/quling-font/Quling.woff2') format('woff2'),
+        url('/fonts/quling-font/Quling.ttf') format('truetype');
+    }
+
+    @font-face {
+      font-family: 'Typhone';
+      src: url('/fonts/typhone-5037868/Typhone.woff2') format('woff2'),
+        url('/fonts/typhone-5037868/Typhone.otf') format('truetype'),
+                url('/fonts/typhone-5037868/Typhone.ttf') format('truetype'),
+    }
+
+    @font-face {
+      font-family: 'Quentin';
+      src: url('/fonts/quentin_2/Quentin.woff2') format('woff2'),
+        url('/fonts/quentin_2/Quentin.otf') format('truetype');
+    }
+  </style>
+
+  <!-- colors and fonts -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'brand-peach': '#FFF6DE',
+            'brand-pink': '#E40F72',
+            'brand-yellow': '#FAB537'
+          },
+          fontFamily: {
+            'Borniarte': ['"Borniarte"'],
+            'Quling': ['"Quling"'],
+            'Typhone': ['"Typhone"'],
+          }
+
+        }
+      }
+    }
+  </script>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <!-- Example (update with your actual font URL) -->
+  <link href="https://fonts.googleapis.com/css2?family=Borniarte&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Quling&display=swap" rel="stylesheet">
+
+  <script src="/include.js" defer></script>
+
+
+
+</head>
+
+<body class="bg-brand-peach text-[#442f1c]">
+
+  <!-- Navbar -->
+  <div id="header"></div>
+
+  <!-- Decorative Border at Top -->
+  <div class="">
+    <img src="/images/frame7.png" alt="Bottom Border" class="w-full h-7 md:h-auto">
+  </div>
+
+<!-- Product Section -->
+<div x-data="{ showAddToCartPopup: false }">
+
+  <!-- Product Section -->
+  <section class="min-h-screen px-4 sm:px-10 md:px-20 py-6">
+    <!-- Breadcrumb and Heart -->
+    <div class="flex justify-between items-center mb-4">
+      <div class="space-x-1 font-Borniarte text-lg">
+        <a href="index.html"><span>Home</span></a>
+        <span class="text-black">&gt;</span>
+        <span class="text-brand-pink font-medium">Boondi Mixture</span>
+      </div>
+      <div class="text-brand-pink text-lg">
+        <button class="border rounded-full p-3 hover:bg-brand-pink hover:text-white transition-all">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M4.318 6.318a4.5 4.5 0 016.364 0L12 7.636l1.318-1.318a4.5 
+           4.5 0 116.364 6.364L12 21.682l-7.682-7.682a4.5 4.5 0 010-6.364z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+      <!-- Product Image -->
+      <div class="order-1 md:order-1">
+        <img src="/images/snack1.jpg" alt="Boondi Mixture"
+          class="rounded-md w-full max-w-[650px] h-auto mx-auto" />
+
+        <p class="mt-4 text-sm">
+          <span class="text-brand-pink text-lg font-Borniarte">10KGs</span>
+          <span class="text-[16px] font-Borniarte"> sold in last</span>
+          <span class="text-brand-pink font-Borniarte">12</span>
+          <span class="text-[16px] font-Borniarte"> Hours </span>
+        </p>
+
+        <!-- Hurry Warning -->
+        <div class="mt-2 flex items-center">
+          <span class="text-brand-pink text-[16px] font-Borniarte">
+            🔥 HURRY! ONLY FEW KGs LEFT IN STOCK
+          </span>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="relative w-full max-w-[330px] mt-2 h-[10px] bg-[#ffe1b8] rounded-full overflow-hidden">
+          <div class="absolute left-0 top-0 h-full bg-[#ED6C30] w-[85%] rounded-full"></div>
+        </div>
+      </div>
+
+      <!-- Product Info -->
+      <div class="order-2 md:order-2">
+        <h2 class="text-2xl font-Quling mb-1">Boondi Mixture</h2>
+        <p class="text-brand-pink font-Borniarte text-[20px]">₹ 200.00</p>
+
+        <hr class="my-3 border-black border-[0.5px]" />
+
+        <p class="text-[16px] font-Borniarte text-black leading-6">
+          Boondi Mixture is a popular Indian savory snack made from tiny, crispy fried gram flour
+          (besan) balls called boondi, mixed with a variety of ingredients like roasted nuts,
+          curry leaves, and spices...
+        </p>
+
+        <!-- Gram Options -->
+        <div class="mt-4 gap-10 flex flex-col-2 sm:flex-row">
+          <div>
+            <p class="font-Borniarte text-md mb-1">Grams</p>
+            <hr class="w-[70px] border-black border-[0.5px]" />
+          </div>
+          <div class="flex gap-5">
+            <button class="border px-4 py-2 font-Borniarte text-md hover:bg-black hover:text-white">250g</button>
+            <button class="border px-4 py-1 font-Borniarte text-md bg-black text-white">500g</button>
+            <button class="border px-4 py-1 font-Borniarte text-md hover:bg-black hover:text-white">1KG</button>
+          </div>
+        </div>
+
+        <!-- Quantity Selector -->
+        <div class="mt-4 flex flex-wrap gap-4 items-center">
+          <div class="flex border border-black w-fit h-[60px]">
+            <div class="flex items-center justify-center w-[50px] border-r border-black text-lg font-semibold">1</div>
+            <div class="flex flex-col divide-y divide-black">
+              <button
+                class="w-[40px] h-[30px] flex items-center justify-center text-xl font-semibold hover:bg-gray-200">+</button>
+              <button
+                class="w-[40px] h-[30px] flex items-center justify-center text-xl font-semibold hover:bg-gray-200">−</button>
+            </div>
+          </div>
+
+          <!-- ✅ Add to Cart Button -->
+          <button @click="showAddToCartPopup = true"
+            class="bg-[#FAB537] px-6 py-4 font-Quling text-brand-pink hover:bg-[#f6ad36] transition-all">
+            ADD TO CART
+          </button>
+        </div>
+
+        <!-- Buy Now -->
+        <button
+          class="mt-4 w-full max-w-[350px] bg-brand-pink text-white text-lg font-Borniarte py-2 hover:bg-pink-600 transition-all">
+          BUY IT NOW
+        </button>
+
+        <!-- Availability -->
+        <div class="mt-3">
+          <h3 class="text-2xl font-Borniarte">Availability</h3>
+          <div
+            class="flex items-center justify-between bg-[#fdf4dc] p-2 border border-gray-400 w-full max-w-[300px]">
+            <div class="flex items-center gap-2">
+              <img src="/images/india.png" alt="India" class="w-6 h-6 rounded-full" />
+              <div class="w-[1px] h-6 bg-gray-400"></div>
+              <span class="font-Borniarte">500032</span>
+              <svg class="w-5 h-5" viewBox="0 0 20 20" fill="none">
+                <circle cx="10" cy="10" r="10" fill="#16A34A" />
+                <path fill-rule="evenodd" clip-rule="evenodd"
+                  d="M14.707 6.293a1 1 0 00-1.414 0L8.5 11.086 6.707 9.293a1 1 0 00-1.414 1.414l2.5 2.5a1 1 0 001.414 0l5-5a1 1 0 000-1.414z"
+                  fill="white" />
+              </svg>
+            </div>
+            <button class="text-pink-600 font-Typhone ml-4 hover:underline">Change</button>
+          </div>
+        </div>
+
+        <!-- Special Offer -->
+        <div class="mt-4 px-4 py-3 bg-[#fff4dc] rounded-[10px] w-full max-w-[350px]"
+          style="border: 1px solid #CD6323;">
+          <div class="flex items-center justify-center mb-0">
+            <div class="flex-grow h-[1px] bg-[#df3f72]"></div>
+            <h4 class="px-3 text-brand-pink font-Borniarte text-lg whitespace-nowrap">Special Offer</h4>
+            <div class="flex-grow h-[1px] bg-[#df3f72]"></div>
+          </div>
+          <ul class="text-[16px] text-black space-y-1 font-Borniarte">
+            <li class="flex items-start gap-2"><span class="mt-[2px]">▸</span><span>In stock</span></li>
+            <li class="flex items-start gap-2"><span class="mt-[2px]">▸</span><span>Free delivery Available</span></li>
+            <li class="flex items-start gap-2"><span class="mt-[2px]">▸</span><span>Sale 30% Off Use Code: Deal30</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ✅ Add to Cart Popup (bottom right) -->
+  <div x-show="showAddToCartPopup" x-cloak x-transition:enter="transition ease-out duration-300"
+    x-transition:enter-start="opacity-0 translate-y-4 scale-95" x-transition:enter-end="opacity-100 scale-100"
+    x-transition:leave="transition ease-in duration-200" x-transition:leave-start="opacity-100 scale-100"
+    x-transition:leave-end="opacity-0 scale-95"
+    class="fixed bottom-6 right-6 z-[60] flex items-end justify-end">
+
+    <div class="bg-[#fdf2e9] rounded-2xl px-6 py-5 w-[300px] text-center relative shadow-lg border border-gray-200">
+      <button @click="showAddToCartPopup = false"
+        class="absolute top-3 right-4 text-red-500 text-lg hover:text-red-700">
+        <i class="fas fa-times"></i>
+      </button>
+      <img src="/images/snack1.jpg" alt="item image"
+        class="w-full h-40 object-cover rounded-md mb-4" />
+      <p class="text-lg font-Borniarte mb-4">Added to cart</p>
+      <a href="cart-cart.html"
+        class="inline-block bg-[#FAB537] text-brand-pink font-Borniarte px-4 py-2 rounded hover:bg-[#f6ad36] transition">
+        View Cart
+      </a>
+    </div>
+  </div>
+
+</div>
+
+
+  <!-- Decorative Border at Bottom -->
+  <div class="">
+    <img src="/images/frame8.png" alt="Bottom Border" class="w-full h-7 md:h-auto">
+  </div>
+
+  <!-- Icons Section -->
+  <section class="bg-brand-peach py-10">
+    <div class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-5 text-center text-sm px-4">
+      <!-- Card 1 -->
+      <div class="border border-[#fbd0b0] rounded-xl p-4 bg-[#FFF5E4] hover:shadow-md transition duration-300">
+        <img src="/images/icon1.png" class="mx-auto h-18 mb-3" />
+        <p class="text-brand-pink font-Borniarte text-lg">Traditional Recipes</p>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="border border-[#fbd0b0] rounded-xl p-4 bg-[#FFF5E4] hover:shadow-md transition duration-300">
+        <img src="/images/icon2.png" class="mx-auto h-18 mb-3" />
+        <p class="text-brand-pink font-Borniarte text-lg">Natural Ingredients</p>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="border border-[#fbd0b0] rounded-xl p-4 bg-[#FFF5E4] hover:shadow-md transition duration-300">
+        <img src="/images/icon3.png" class="mx-auto h-18 mb-3" />
+        <p class="text-brand-pink font-Borniarte text-lg">Handmade with Care</p>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="border border-[#fbd0b0] rounded-xl p-4 bg-[#FFF5E4] hover:shadow-md transition duration-300">
+        <img src="/images/icon4.png" class="mx-auto h-18 mb-3" />
+        <p class="text-brand-pink font-Borniarte text-lg">Pan-India Delivery</p>
+      </div>
+    </div>
+  </section>
+
+
+<!-- Related Products -->
+<section class="mx-auto px-6 sm:px-10 md:px-20 py-12 bg-brand-peach relative">
+  <!-- Decorative Corners -->
+  <img src="/images/news-decor-top-left.png" class="absolute top-0 p-2 left-0 w-24 md:w-40 sm:w-28" />
+  <img src="/images/news-decor-bottom-right.png" class="absolute bottom-0 p-2 right-0 w-24 md:w-40 sm:w-28" />
+
+  <!-- Title -->
+  <h2 class="text-[26px] font-Borniarte mb-5 md:mb-7 text-center text-[#df3f72]">Related Products</h2>
+
+  <!-- Mobile Slider -->
+  <div class="block lg:hidden overflow-x-auto -mx-4 px-4">
+    <div class="flex gap-0 w-max">
+
+      <!-- Product Card 1 -->
+      <div class="w-[300px]">
+        <div x-data class="text-start p-4 group relative w-fit rounded-2xl">
+          <div class="relative">
+            <img src="/images/snack2.jpg" alt="Pappu Chekkalu" class="h-48 w-[320px] object-cover rounded-t-2xl" />
+            <div class="absolute top-4 right-3 flex flex-col gap-5 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+              <div class="relative group/btn">
+                <button @click="$dispatch('toast', { msg: 'Added to Wishlist' })" class="bg-[#FFEAB6] h-10 w-10 p-2 rounded-full shadow-md">
+                  <i class="fa-solid fa-heart text-black text-[16px]"></i>
+                </button>
+                <span class="absolute w-[100px] right-12 top-1/2 -translate-y-1/2 bg-black text-center text-white text-xs px-2 py-1 rounded opacity-0 group-hover/btn:opacity-100 transition pointer-events-none">Add to Wishlist</span>
+              </div>
+              <div class="relative group/btn">
+                <button @click="$dispatch('toast', { msg: 'Added to Cart' })" class="bg-[#FFEAB6] h-10 w-10 p-2 rounded-full shadow-md">
+                  <i class="fa-solid fa-cart-shopping text-black text-[16px]"></i>
+                </button>
+                <span class="absolute w-[100px] right-12 top-1/2 -translate-y-1/2 bg-black text-center text-white text-xs px-2 py-1 rounded opacity-0 group-hover/btn:opacity-100 transition pointer-events-none">Add to Cart</span>
+              </div>
+              <div class="relative group/btn">
+                <button @click="$dispatch('toast', { msg: 'Quick View opened' })" class="bg-[#FFEAB6] h-10 w-10 p-2 rounded-full shadow-md">
+                  <i class="fa-solid fa-expand text-black text-[16px]"></i>
+                </button>
+                <span class="absolute w-[100px] right-12 top-1/2 -translate-y-1/2 bg-black text-center text-white text-xs px-2 py-1 rounded opacity-0 group-hover/btn:opacity-100 transition pointer-events-none">Quick View</span>
+              </div>
+            </div>
+          </div>
+          <p class="mt-4 ps-4 text-brand-pink font-Borniarte text-[20px]">Pappu Chekkalu</p>
+          <p class="text-black ps-4 text-base font-Borniarte">₹ <span class="text-lg">200</span> <span class="text-md font-normal">per 500g</span></p>
+        </div>
+      </div>
+
+  <!-- Product Card 2 -->
+      <div class="w-[300px]">
+        <div x-data class="text-start p-4 group relative w-fit rounded-2xl">
+          <div class="relative">
+            <img src="/images/snack2.jpg" alt="Pappu Chekkalu" class="h-48 w-[320px] object-cover rounded-t-2xl" />
+            <div class="absolute top-4 right-3 flex flex-col gap-5 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+              <div class="relative group/btn">
+                <button @click="$dispatch('toast', { msg: 'Added to Wishlist' })" class="bg-[#FFEAB6] h-10 w-10 p-2 rounded-full shadow-md">
+                  <i class="fa-solid fa-heart text-black text-[16px]"></i>
+                </button>
+                <span class="absolute w-[100px] right-12 top-1/2 -translate-y-1/2 bg-black text-center text-white text-xs px-2 py-1 rounded opacity-0 group-hover/btn:opacity-100 transition pointer-events-none">Add to Wishlist</span>
+              </div>
+              <div class="relative group/btn">
+                <button @click="$dispatch('toast', { msg: 'Added to Cart' })" class="bg-[#FFEAB6] h-10 w-10 p-2 rounded-full shadow-md">
+                  <i class="fa-solid fa-cart-shopping text-black text-[16px]"></i>
+                </button>
+                <span class="absolute w-[100px] right-12 top-1/2 -translate-y-1/2 bg-black text-center text-white text-xs px-2 py-1 rounded opacity-0 group-hover/btn:opacity-100 transition pointer-events-none">Add to Cart</span>
+              </div>
+              <div class="relative group/btn">
+                <button @click="$dispatch('toast', { msg: 'Quick View opened' })" class="bg-[#FFEAB6] h-10 w-10 p-2 rounded-full shadow-md">
+                  <i class="fa-solid fa-expand text-black text-[16px]"></i>
+                </button>
+                <span class="absolute w-[100px] right-12 top-1/2 -translate-y-1/2 bg-black text-center text-white text-xs px-2 py-1 rounded opacity-0 group-hover/btn:opacity-100 transition pointer-events-none">Quick View</span>
+              </div>
+            </div>
+          </div>
+          <p class="mt-4 ps-4 text-brand-pink font-Borniarte text-[20px]">Pappu Chekkalu</p>
+          <p class="text-black ps-4 text-base font-Borniarte">₹ <span class="text-lg">200</span> <span class="text-md font-normal">per 500g</span></p>
+        </div>
+      </div>
+
+        <!-- Product Card 3 -->
+      <div class="w-[300px]">
+        <div x-data class="text-start p-4 group relative w-fit rounded-2xl">
+          <div class="relative">
+            <img src="/images/snack2.jpg" alt="Pappu Chekkalu" class="h-48 w-[320px] object-cover rounded-t-2xl" />
+            <div class="absolute top-4 right-3 flex flex-col gap-5 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+              <div class="relative group/btn">
+                <button @click="$dispatch('toast', { msg: 'Added to Wishlist' })" class="bg-[#FFEAB6] h-10 w-10 p-2 rounded-full shadow-md">
+                  <i class="fa-solid fa-heart text-black text-[16px]"></i>
+                </button>
+                <span class="absolute w-[100px] right-12 top-1/2 -translate-y-1/2 bg-black text-center text-white text-xs px-2 py-1 rounded opacity-0 group-hover/btn:opacity-100 transition pointer-events-none">Add to Wishlist</span>
+              </div>
+              <div class="relative group/btn">
+                <button @click="$dispatch('toast', { msg: 'Added to Cart' })" class="bg-[#FFEAB6] h-10 w-10 p-2 rounded-full shadow-md">
+                  <i class="fa-solid fa-cart-shopping text-black text-[16px]"></i>
+                </button>
+                <span class="absolute w-[100px] right-12 top-1/2 -translate-y-1/2 bg-black text-center text-white text-xs px-2 py-1 rounded opacity-0 group-hover/btn:opacity-100 transition pointer-events-none">Add to Cart</span>
+              </div>
+              <div class="relative group/btn">
+                <button @click="$dispatch('toast', { msg: 'Quick View opened' })" class="bg-[#FFEAB6] h-10 w-10 p-2 rounded-full shadow-md">
+                  <i class="fa-solid fa-expand text-black text-[16px]"></i>
+                </button>
+                <span class="absolute w-[100px] right-12 top-1/2 -translate-y-1/2 bg-black text-center text-white text-xs px-2 py-1 rounded opacity-0 group-hover/btn:opacity-100 transition pointer-events-none">Quick View</span>
+              </div>
+            </div>
+          </div>
+          <p class="mt-4 ps-4 text-brand-pink font-Borniarte text-[20px]">Pappu Chekkalu</p>
+          <p class="text-black ps-4 text-base font-Borniarte">₹ <span class="text-lg">200</span> <span class="text-md font-normal">per 500g</span></p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Desktop Grid -->
+  <div class="hidden lg:grid lg:grid-cols-3 gap-10 w-full mt-10">
+    <!-- Product Card 1 -->
+      <div class="min-w-[280px]">
+        <div x-data class="text-start p-4 group relative w-fit rounded-2xl">
+          <div class="relative">
+            <img src="/images/snack2.jpg" alt="Pappu Chekkalu" class="h-48 w-[320px] object-cover rounded-t-2xl" />
+            <div class="absolute top-4 right-3 flex flex-col gap-5 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+              <div class="relative group/btn">
+                <button @click="$dispatch('toast', { msg: 'Added to Wishlist' })" class="bg-[#FFEAB6] h-10 w-10 p-2 rounded-full shadow-md">
+                  <i class="fa-solid fa-heart text-black text-[16px]"></i>
+                </button>
+                <span class="absolute w-[100px] right-12 top-1/2 -translate-y-1/2 bg-black text-center text-white text-xs px-2 py-1 rounded opacity-0 group-hover/btn:opacity-100 transition pointer-events-none">Add to Wishlist</span>
+              </div>
+              <div class="relative group/btn">
+                <button @click="$dispatch('toast', { msg: 'Added to Cart' })" class="bg-[#FFEAB6] h-10 w-10 p-2 rounded-full shadow-md">
+                  <i class="fa-solid fa-cart-shopping text-black text-[16px]"></i>
+                </button>
+                <span class="absolute w-[100px] right-12 top-1/2 -translate-y-1/2 bg-black text-center text-white text-xs px-2 py-1 rounded opacity-0 group-hover/btn:opacity-100 transition pointer-events-none">Add to Cart</span>
+              </div>
+              <div class="relative group/btn">
+                <button @click="$dispatch('toast', { msg: 'Quick View opened' })" class="bg-[#FFEAB6] h-10 w-10 p-2 rounded-full shadow-md">
+                  <i class="fa-solid fa-expand text-black text-[16px]"></i>
+                </button>
+                <span class="absolute w-[100px] right-12 top-1/2 -translate-y-1/2 bg-black text-center text-white text-xs px-2 py-1 rounded opacity-0 group-hover/btn:opacity-100 transition pointer-events-none">Quick View</span>
+              </div>
+            </div>
+          </div>
+          <p class="mt-4 ps-4 text-brand-pink font-Borniarte text-[20px]">Pappu Chekkalu</p>
+          <p class="text-black ps-4 text-base font-Borniarte">₹ <span class="text-lg">200</span> <span class="text-md font-normal">per 500g</span></p>
+        </div>
+      </div>
+
+     <!-- Product Card 2 -->
+      <div class="min-w-[280px]">
+        <div x-data class="text-start p-4 group relative w-fit rounded-2xl">
+          <div class="relative">
+            <img src="/images/snack2.jpg" alt="Pappu Chekkalu" class="h-48 w-[320px] object-cover rounded-t-2xl" />
+            <div class="absolute top-4 right-3 flex flex-col gap-5 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+              <div class="relative group/btn">
+                <button @click="$dispatch('toast', { msg: 'Added to Wishlist' })" class="bg-[#FFEAB6] h-10 w-10 p-2 rounded-full shadow-md">
+                  <i class="fa-solid fa-heart text-black text-[16px]"></i>
+                </button>
+                <span class="absolute w-[100px] right-12 top-1/2 -translate-y-1/2 bg-black text-center text-white text-xs px-2 py-1 rounded opacity-0 group-hover/btn:opacity-100 transition pointer-events-none">Add to Wishlist</span>
+              </div>
+              <div class="relative group/btn">
+                <button @click="$dispatch('toast', { msg: 'Added to Cart' })" class="bg-[#FFEAB6] h-10 w-10 p-2 rounded-full shadow-md">
+                  <i class="fa-solid fa-cart-shopping text-black text-[16px]"></i>
+                </button>
+                <span class="absolute w-[100px] right-12 top-1/2 -translate-y-1/2 bg-black text-center text-white text-xs px-2 py-1 rounded opacity-0 group-hover/btn:opacity-100 transition pointer-events-none">Add to Cart</span>
+              </div>
+              <div class="relative group/btn">
+                <button @click="$dispatch('toast', { msg: 'Quick View opened' })" class="bg-[#FFEAB6] h-10 w-10 p-2 rounded-full shadow-md">
+                  <i class="fa-solid fa-expand text-black text-[16px]"></i>
+                </button>
+                <span class="absolute w-[100px] right-12 top-1/2 -translate-y-1/2 bg-black text-center text-white text-xs px-2 py-1 rounded opacity-0 group-hover/btn:opacity-100 transition pointer-events-none">Quick View</span>
+              </div>
+            </div>
+          </div>
+          <p class="mt-4 ps-4 text-brand-pink font-Borniarte text-[20px]">Pappu Chekkalu</p>
+          <p class="text-black ps-4 text-base font-Borniarte">₹ <span class="text-lg">200</span> <span class="text-md font-normal">per 500g</span></p>
+        </div>
+      </div>
+
+     <!-- Product Card 3 -->
+      <div class="min-w-[280px]">
+        <div x-data class="text-start p-4 group relative w-fit rounded-2xl">
+          <div class="relative">
+            <img src="/images/snack2.jpg" alt="Pappu Chekkalu" class="h-48 w-[320px] object-cover rounded-t-2xl" />
+            <div class="absolute top-4 right-3 flex flex-col gap-5 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+              <div class="relative group/btn">
+                <button @click="$dispatch('toast', { msg: 'Added to Wishlist' })" class="bg-[#FFEAB6] h-10 w-10 p-2 rounded-full shadow-md">
+                  <i class="fa-solid fa-heart text-black text-[16px]"></i>
+                </button>
+                <span class="absolute w-[100px] right-12 top-1/2 -translate-y-1/2 bg-black text-center text-white text-xs px-2 py-1 rounded opacity-0 group-hover/btn:opacity-100 transition pointer-events-none">Add to Wishlist</span>
+              </div>
+              <div class="relative group/btn">
+                <button @click="$dispatch('toast', { msg: 'Added to Cart' })" class="bg-[#FFEAB6] h-10 w-10 p-2 rounded-full shadow-md">
+                  <i class="fa-solid fa-cart-shopping text-black text-[16px]"></i>
+                </button>
+                <span class="absolute w-[100px] right-12 top-1/2 -translate-y-1/2 bg-black text-center text-white text-xs px-2 py-1 rounded opacity-0 group-hover/btn:opacity-100 transition pointer-events-none">Add to Cart</span>
+              </div>
+              <div class="relative group/btn">
+                <button @click="$dispatch('toast', { msg: 'Quick View opened' })" class="bg-[#FFEAB6] h-10 w-10 p-2 rounded-full shadow-md">
+                  <i class="fa-solid fa-expand text-black text-[16px]"></i>
+                </button>
+                <span class="absolute w-[100px] right-12 top-1/2 -translate-y-1/2 bg-black text-center text-white text-xs px-2 py-1 rounded opacity-0 group-hover/btn:opacity-100 transition pointer-events-none">Quick View</span>
+              </div>
+            </div>
+          </div>
+          <p class="mt-4 ps-4 text-brand-pink font-Borniarte text-[20px]">Pappu Chekkalu</p>
+          <p class="text-black ps-4 text-base font-Borniarte">₹ <span class="text-lg">200</span> <span class="text-md font-normal">per 500g</span></p>
+        </div>
+      </div>
+
+  </div>
+</section>
+
+
+
+  <!-- Footer -->
+  <div id="footer"></div>
+
+</body>
+
+</html>
